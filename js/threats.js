@@ -110,7 +110,7 @@ const TOWERS = {
     damage: 12,
     rate: 0.45,     // seconds between shots
     range: 110,
-    color: '#2ee6ff',
+    color: '#ff2e4d',
   },
   twofa: {
     name: '2FA Lock',

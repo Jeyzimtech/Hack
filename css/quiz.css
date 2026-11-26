@@ -9,7 +9,7 @@ html:has(body.quiz) { overflow: auto; }
   background: var(--panel);
   border: 3px solid var(--cyan-dim);
   border-radius: 10px;
-  box-shadow: 0 0 30px rgba(46, 230, 255, 0.12);
+  box-shadow: 0 0 30px rgba(255, 46, 77, 0.12);
 }
 .quiz-title { margin: 0 0 0.6rem; font-family: var(--pixel); font-size: clamp(1rem, 3.5vw, 1.4rem); color: var(--gold); text-align: center; line-height: 1.4; }
 .quiz-intro { margin: 0 0 1.2rem; text-align: center; color: var(--text-dim); }
@@ -27,7 +27,7 @@ html:has(body.quiz) { overflow: auto; }
   align-items: center;
   gap: 0.6rem;
   padding: 0.65rem 0.8rem;
-  background: rgba(7, 11, 31, 0.75);
+  background: rgba(20, 3, 6, 0.75);
   border: 2px solid var(--cyan-dim);
   border-radius: 8px;
   cursor: pointer;
@@ -62,7 +62,7 @@ html:has(body.quiz) { overflow: auto; }
 .right .sq-mark { color: #7cff6b; }
 .wrong .sq-mark { color: var(--pink); }
 .quiz-feedback:empty { display: none; }
-.quiz-feedback { margin-top: 1rem; padding: 0.8rem 1rem; border-left: 5px solid var(--cyan); background: rgba(46, 230, 255, 0.07); border-radius: 4px; }
+.quiz-feedback { margin-top: 1rem; padding: 0.8rem 1rem; border-left: 5px solid var(--cyan); background: rgba(255, 46, 77, 0.07); border-radius: 4px; }
 .quiz-feedback.good { border-color: #7cff6b; background: rgba(124, 255, 107, 0.08); }
 .quiz-feedback.bad { border-color: var(--pink); background: rgba(255, 61, 139, 0.08); }
 .quiz-feedback p, .review-item p { margin: 0.25rem 0; }
@@ -80,7 +80,7 @@ html:has(body.quiz) { overflow: auto; }
 .result-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; margin-bottom: 1.4rem; }
 .review-title { margin: 0 0 0.6rem; font-family: var(--pixel); font-size: 0.8rem; color: var(--gold); }
 .review-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.8rem; }
-.review-item { padding: 0.8rem 1rem; border: 2px solid var(--cyan-dim); border-left-width: 6px; border-radius: 6px; background: rgba(7, 11, 31, 0.6); }
+.review-item { padding: 0.8rem 1rem; border: 2px solid var(--cyan-dim); border-left-width: 6px; border-radius: 6px; background: rgba(20, 3, 6, 0.6); }
 .review-item.good { border-left-color: #7cff6b; }
 .review-item.bad { border-left-color: var(--pink); }
 .review-item .quiz-label { font-size: 1rem; }

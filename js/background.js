@@ -65,7 +65,7 @@ function makeSparks(x, y, color) {
 }
 
 function drawGrid() {
-  ctx.strokeStyle = 'rgba(46, 230, 255, 0.07)';
+  ctx.strokeStyle = 'rgba(255, 46, 77, 0.07)';
   ctx.lineWidth = 1;
   ctx.beginPath();
   for (let x = 0; x <= width; x += GRID) { ctx.moveTo(x, 0); ctx.lineTo(x, height); }
@@ -76,7 +76,7 @@ function drawGrid() {
 function drawCore() {
   const radius = Math.min(width, height) * 0.32;
   // Shield ring that flashes when it blocks a threat
-  ctx.strokeStyle = `rgba(46, 230, 255, ${0.08 + shieldPulse * 0.5})`;
+  ctx.strokeStyle = `rgba(255, 46, 77, ${0.08 + shieldPulse * 0.5})`;
   ctx.lineWidth = 2 + shieldPulse * 4;
   ctx.beginPath();
   ctx.arc(centerX, centerY, radius, 0, Math.PI * 2);
@@ -97,8 +97,8 @@ function drawMover(m) {
     ctx.fillRect(-5, -5, 10, 10);
   } else {
     // Data packets are blue squares
-    ctx.fillStyle = '#2ee6ff';
-    ctx.shadowColor = '#2ee6ff';
+    ctx.fillStyle = '#ff2e4d';
+    ctx.shadowColor = '#ff2e4d';
     ctx.fillRect(m.x - 4, m.y - 4, 8, 8);
   }
   ctx.restore();

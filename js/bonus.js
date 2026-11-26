@@ -78,7 +78,7 @@ hooks.draw.push(() => {
   ctx.fill();
   ctx.shadowBlur = 0;
   // Three typing dots
-  ctx.fillStyle = '#070b1f';
+  ctx.fillStyle = '#140306';
   for (let i = -1; i <= 1; i++) {
     const lift = Math.sin(age * 8 - i * 1.2) > 0.6 ? 1.5 : 0;
     ctx.beginPath();

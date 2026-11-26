@@ -964,7 +964,7 @@ function showToast(message) {
 function makeConfetti() {
   const box = $('confetti');
   box.innerHTML = '';
-  const colors = ['#2ee6ff', '#ffd23f', '#ff3d8b', '#7cff6b', '#c58bff'];
+  const colors = ['#ff2e4d', '#ffd23f', '#ff3d8b', '#7cff6b', '#c58bff'];
   for (let i = 0; i < 40; i++) {
     const piece = document.createElement('span');
     piece.style.left = `${Math.random() * 100}%`;
@@ -1265,9 +1265,9 @@ function drawTiles(time, x0, x1, y0, y1) {
           ctx.stroke();
         }
       } else if (t === '~') {
-        ctx.fillStyle = '#0d3a66';
+        ctx.fillStyle = '#660d1a';
         ctx.fillRect(sx, sy, TILE, TILE);
-        ctx.fillStyle = 'rgba(46, 230, 255, 0.5)';
+        ctx.fillStyle = 'rgba(255, 46, 77, 0.5)';
         ctx.font = '11px Consolas, monospace';
         const shift = ((time / 25) + y * 13) % TILE;
         ctx.fillText((x + y) % 2 ? '1 0 1' : '0 1 1', sx + TILE / 2, sy + shift);
@@ -1282,7 +1282,7 @@ function drawTiles(time, x0, x1, y0, y1) {
         ctx.globalAlpha = 1;
       } else if (TILE_ICONS[t]) {
         if (t === 'R') {
-          ctx.fillStyle = 'rgba(46, 230, 255, 0.15)';
+          ctx.fillStyle = 'rgba(255, 46, 77, 0.15)';
           ctx.beginPath();
           ctx.arc(sx + TILE / 2, sy + TILE / 2, 20 + Math.sin(time / 300) * 2, 0, Math.PI * 2);
           ctx.fill();
@@ -1416,7 +1416,7 @@ function drawPlayer() {
   // Stamina bar under you while it isn't full
   if (stamina.value < 1) {
     const bw = 40, bx = x - bw / 2, by = y + R + 8;
-    ctx.fillStyle = 'rgba(7, 11, 31, 0.8)';
+    ctx.fillStyle = 'rgba(20, 3, 6, 0.8)';
     ctx.fillRect(bx - 2, by - 2, bw + 4, 8);
     ctx.fillStyle = stamina.tired ? '#ff3d8b' : stamina.sprinting ? '#ffd23f' : '#7cff6b';
     ctx.fillRect(bx, by, bw * stamina.value, 4);
@@ -1429,14 +1429,14 @@ function drawPrompt(time) {
   if (!thing) return;
   const c = center(thing.x, thing.y);
   const bob = Math.sin(time / 250) * 2;
-  ctx.fillStyle = 'rgba(14, 21, 56, 0.92)';
-  ctx.strokeStyle = '#2ee6ff';
+  ctx.fillStyle = 'rgba(46, 10, 16, 0.92)';
+  ctx.strokeStyle = '#ff2e4d';
   ctx.lineWidth = 2;
   ctx.beginPath();
   ctx.roundRect(c.x - 30, c.y - TILE + bob - 6, 60, 22, 8);
   ctx.fill();
   ctx.stroke();
-  ctx.fillStyle = '#e8f1ff';
+  ctx.fillStyle = '#ffe8ea';
   ctx.font = 'bold 12px Nunito, sans-serif';
   ctx.fillText('Space', c.x, c.y - TILE + bob + 5);
 }
@@ -1454,7 +1454,7 @@ function draw(time, dt) {
   const offY = mapH < vh ? (vh - mapH) / 2 : -Math.max(0, Math.min(mapH - vh, camera.y - vh / 2));
 
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  ctx.fillStyle = '#070b1f';
+  ctx.fillStyle = '#140306';
   ctx.fillRect(0, 0, viewW, viewH);
   ctx.save();
   ctx.scale(z, z);
@@ -1478,7 +1478,7 @@ function draw(time, dt) {
 
 // A small map of the area you're in, in the top-right corner
 const MINI = 4;   // pixels per square
-const MINI_COLORS = { '#': '#05070f', '~': '#1a5a9a', R: '#2ee6ff', S: '#e8f1ff', N: '#7cff6b', T: '#ff3d8b', G: '#ffd23f', B: '#ff2050', H: '#ffd23f' };
+const MINI_COLORS = { '#': '#0f0507', '~': '#1a5a9a', R: '#ff2e4d', S: '#ffe8ea', N: '#7cff6b', T: '#ff3d8b', G: '#ffd23f', B: '#ff2050', H: '#ffd23f' };
 const minimaps = ZONES.map((z, i) => {
   const mini = document.createElement('canvas');
   mini.width = ZONE_W * MINI;
@@ -1499,11 +1499,11 @@ function drawMinimap() {
   const w = ZONE_W * MINI, h = ZONE_H * MINI;
   const x = viewW - w - 12, y = 12;
   ctx.globalAlpha = 0.85;
-  ctx.fillStyle = 'rgba(7, 11, 31, 0.9)';
+  ctx.fillStyle = 'rgba(20, 3, 6, 0.9)';
   ctx.fillRect(x - 4, y - 4, w + 8, h + 8);
   ctx.drawImage(minimaps[z], x, y);
   ctx.globalAlpha = 1;
-  ctx.strokeStyle = '#1a7f99';
+  ctx.strokeStyle = '#991a2c';
   ctx.lineWidth = 2;
   ctx.strokeRect(x - 4, y - 4, w + 8, h + 8);
   // You

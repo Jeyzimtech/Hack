@@ -1,4 +1,4 @@
-# Defenders of the Data
+# RED
 
 *Hackers are coming for your data. Build your defenses. Learn to stay safe online.*
 
@@ -6,7 +6,7 @@
 
 No download or account needed. Works on computers, tablets and phones.
 
-Defenders of the Data is a set of three browser games, plus a quiz, that teach teens how to protect themselves online. Made for the **Girls Who Code HHS Hackathon 2026** (theme: **Discover**: digital safety).
+RED (formerly Defenders of the Data) is a set of three browser games, plus a quiz, that teach teens how to protect themselves online. Made for the **Girls Who Code HHS Hackathon 2026** (theme: **Discover**: digital safety).
 
 ## Why it matters
 
@@ -47,7 +47,7 @@ Every unlock, upgrade and boss is won by **answering a safety question**, so lea
 
 ## For teachers and parents
 
-Defenders of the Data works as a ready-made lesson: it's free, runs in any browser (including school Chromebooks), and needs no accounts, so there's nothing to sign up for and no student data collected.
+RED works as a ready-made lesson: it's free, runs in any browser (including school Chromebooks), and needs no accounts, so there's nothing to sign up for and no student data collected.
 
 **A 40-minute class plan:**
 
@@ -106,6 +106,8 @@ js/demo.js            How to Play videos
 js/access.js          Accessibility settings
 js/i18n.js            English / Spanish switch (Spanish text in js/lang-es.js)
 css/                  Styles (style.css is shared)
+fonts/                Bundled fonts, so the game works with no internet
+mobile/               Expo (React Native) app: Android APK and web, both offline
 ```
 
 ## Play it
@@ -116,7 +118,22 @@ No install needed. Download the project and open `index.html` in a browser, or s
 npx serve .
 ```
 
-Then open the address it prints.
+Then open the address it prints. Everything, fonts included, is in the folder, so it works offline.
+
+## Mobile app (Android APK) and web app
+
+The `mobile/` folder is an [Expo](https://expo.dev) app that wraps the same game. On Android it loads the game from files packed inside the APK, so it runs with no internet. On the web it serves the same files.
+
+```
+cd mobile
+npm install
+npm run web          # web app in your browser
+npm run build:apk    # Android APK (needs Android Studio's SDK); output in
+                     # android/app/build/outputs/apk/release/app-release.apk
+npm run export:web   # static web build in dist/, ready to host anywhere
+```
+
+Each command first runs `npm run sync-web`, which copies the game from the project root into `mobile/public/www`, so edit the game in the root folder and the app picks up the changes. The release APK is signed with a debug key: fine for installing on your own phones, but make a real signing key before publishing to Google Play.
 
 **Tower Defense keys:** 1-4 towers, S sell, Space start wave, B blast, L study, V level map, P pause, F speed, M mute.
 **Adventure keys:** WASD or arrows to walk, Shift to sprint, Space to talk, I for the Threat Index (change them in Settings).

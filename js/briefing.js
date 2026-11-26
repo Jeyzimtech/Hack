@@ -126,7 +126,7 @@ function showCleared(level, result, bytesEarned, before = 0) {
 function makeConfetti() {
   const box = el('confetti');
   box.innerHTML = '';
-  const colors = ['#2ee6ff', '#ffd23f', '#ff3d8b', '#7cff6b', '#c58bff'];
+  const colors = ['#ff2e4d', '#ffd23f', '#ff3d8b', '#7cff6b', '#c58bff'];
   for (let i = 0; i < 40; i++) {
     const piece = document.createElement('span');
     piece.style.left = `${Math.random() * 100}%`;

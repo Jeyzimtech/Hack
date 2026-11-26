@@ -164,7 +164,7 @@ function drawBanner() {
   const fade = Math.min(1, banner.time * 2, (3 - banner.time) * 4);
   ctx.save();
   ctx.globalAlpha = fade;
-  ctx.fillStyle = 'rgba(7, 11, 31, 0.85)';
+  ctx.fillStyle = 'rgba(20, 3, 6, 0.85)';
   ctx.fillRect(0, canvas.height / 2 - 60, canvas.width, 120);
   ctx.fillStyle = banner.color;
   ctx.fillRect(0, canvas.height / 2 - 60, canvas.width, 3);
@@ -177,7 +177,7 @@ function drawBanner() {
   ctx.fillText(banner.title, canvas.width / 2, canvas.height / 2 - 14);
   ctx.shadowBlur = 0;
   ctx.font = 'bold 18px Nunito, sans-serif';
-  ctx.fillStyle = '#e8f1ff';
+  ctx.fillStyle = '#ffe8ea';
   ctx.fillText(banner.sub, canvas.width / 2, canvas.height / 2 + 30);
   ctx.restore();
 }
@@ -207,7 +207,7 @@ function drawFinalBoss(boss) {
   // Huge health bar with phase markers
   const w = 600;
   const x = canvas.width / 2 - w / 2;
-  ctx.fillStyle = 'rgba(7, 11, 31, 0.9)';
+  ctx.fillStyle = 'rgba(20, 3, 6, 0.9)';
   ctx.fillRect(x - 12, 4, w + 24, 52);
   ctx.strokeStyle = '#ff3d8b';
   ctx.lineWidth = 2;
@@ -217,7 +217,7 @@ function drawFinalBoss(boss) {
   ctx.textBaseline = 'middle';
   ctx.fillStyle = '#ff3d8b';
   ctx.fillText(`☠️ OMEGA RANSOMWARE · PHASE ${boss.phase}/3`, canvas.width / 2, 20);
-  ctx.fillStyle = '#1a2560';
+  ctx.fillStyle = '#601a25';
   ctx.fillRect(x, 34, w, 14);
   const bar = ctx.createLinearGradient(x, 0, x + w, 0);
   bar.addColorStop(0, '#ff2020');
@@ -225,7 +225,7 @@ function drawFinalBoss(boss) {
   bar.addColorStop(1, '#c58bff');
   ctx.fillStyle = bar;
   ctx.fillRect(x, 34, w * Math.max(0, boss.hp / boss.maxHp), 14);
-  ctx.fillStyle = '#e8f1ff';
+  ctx.fillStyle = '#ffe8ea';
   for (const mark of [1 / 3, 2 / 3]) ctx.fillRect(x + w * mark - 1, 32, 2, 18);
 }
 
@@ -257,14 +257,14 @@ hooks.draw.push(() => {
     // Big health bar across the top
     const w = 420;
     const x = canvas.width / 2 - w / 2;
-    ctx.fillStyle = 'rgba(7, 11, 31, 0.85)';
+    ctx.fillStyle = 'rgba(20, 3, 6, 0.85)';
     ctx.fillRect(x - 10, 6, w + 20, 44);
     ctx.font = 'bold 13px Nunito, sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillStyle = '#ff3d8b';
     ctx.fillText('👾 RANSOMWARE BOSS', canvas.width / 2, 18);
-    ctx.fillStyle = '#1a2560';
+    ctx.fillStyle = '#601a25';
     ctx.fillRect(x, 30, w, 12);
     ctx.fillStyle = '#ff3d8b';
     ctx.fillRect(x, 30, w * Math.max(0, boss.hp / boss.maxHp), 12);

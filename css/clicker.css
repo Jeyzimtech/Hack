@@ -26,9 +26,9 @@ body.clicker { display: flex; flex-direction: column; height: 100vh; }
   gap: 1rem;
   padding: 1rem;
   background:
-    radial-gradient(circle at 50% 55%, rgba(46, 230, 255, 0.12), transparent 55%),
-    linear-gradient(rgba(46, 230, 255, 0.04) 1px, transparent 1px) 0 0 / 40px 40px,
-    linear-gradient(90deg, rgba(46, 230, 255, 0.04) 1px, transparent 1px) 0 0 / 40px 40px;
+    radial-gradient(circle at 50% 55%, rgba(255, 46, 77, 0.12), transparent 55%),
+    linear-gradient(rgba(255, 46, 77, 0.04) 1px, transparent 1px) 0 0 / 40px 40px,
+    linear-gradient(90deg, rgba(255, 46, 77, 0.04) 1px, transparent 1px) 0 0 / 40px 40px;
   user-select: none;
 }
 .play-area.overdrive-on { background-color: rgba(255, 210, 63, 0.06); }
@@ -45,12 +45,12 @@ body.clicker { display: flex; flex-direction: column; height: 100vh; }
   border: none;
   border-radius: 50%;
   cursor: pointer;
-  filter: drop-shadow(0 0 22px rgba(46, 230, 255, 0.6));
+  filter: drop-shadow(0 0 22px rgba(255, 46, 77, 0.6));
   transition: transform 0.12s ease, filter 0.2s ease;
   animation: float 3s ease-in-out infinite;
 }
 .big-shield svg { display: block; width: 100%; }
-.big-shield:hover { filter: drop-shadow(0 0 32px rgba(46, 230, 255, 0.9)); }
+.big-shield:hover { filter: drop-shadow(0 0 32px rgba(255, 46, 77, 0.9)); }
 .big-shield:focus-visible { outline: 3px solid var(--gold); outline-offset: 6px; }
 .big-shield.bump svg { animation: shield-bump 0.15s ease-out; }
 @keyframes shield-bump { 50% { transform: scale(0.92); } }
@@ -95,7 +95,7 @@ body.clicker { display: flex; flex-direction: column; height: 100vh; }
   padding: 0.5rem 0.8rem;
   border-radius: 999px;
 }
-.overdrive-bar { width: 140px; height: 10px; border-radius: 6px; background: #2a3570; overflow: hidden; }
+.overdrive-bar { width: 140px; height: 10px; border-radius: 6px; background: #702a35; overflow: hidden; }
 .overdrive-bar span { display: block; height: 100%; background: var(--gold); transition: width 0.1s linear; }
 
 /* ---------- Scam pop-up: looks like a little window ---------- */
@@ -168,7 +168,7 @@ body.clicker { display: flex; flex-direction: column; height: 100vh; }
 .shop {
   overflow-y: auto;
   padding: 0.8rem 1rem 1rem;
-  background: rgba(7, 11, 31, 0.9);
+  background: rgba(20, 3, 6, 0.9);
   border-left: 2px solid var(--cyan-dim);
 }
 .shop-title { margin: 0.4rem 0 0.6rem; font-family: var(--pixel); font-size: 0.75rem; color: var(--gold); }
@@ -230,7 +230,7 @@ body.clicker { display: flex; flex-direction: column; height: 100vh; }
   transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, opacity 0.2s ease;
   animation: popup-in 0.3s ease-out;
 }
-.helper:hover:not(.cant), .helper:focus-visible { border-color: var(--cyan); transform: translateX(-3px); box-shadow: 0 0 14px rgba(46, 230, 255, 0.4); outline: none; }
+.helper:hover:not(.cant), .helper:focus-visible { border-color: var(--cyan); transform: translateX(-3px); box-shadow: 0 0 14px rgba(255, 46, 77, 0.4); outline: none; }
 .helper.cant { opacity: 0.5; cursor: not-allowed; }
 .helper.locked { border-style: dashed; }
 .helper-emoji { font-size: 1.9rem; line-height: 1; }
@@ -250,7 +250,7 @@ body.clicker { display: flex; flex-direction: column; height: 100vh; }
   gap: 0.8rem;
   padding: 0.45rem 1rem;
   font-size: 0.9rem;
-  background: rgba(7, 11, 31, 0.95);
+  background: rgba(20, 3, 6, 0.95);
   border-top: 2px solid var(--cyan-dim);
   white-space: nowrap;
   overflow: hidden;

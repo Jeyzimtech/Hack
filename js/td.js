@@ -150,9 +150,9 @@ if (LEVELS_MODE) {
   waveText.previousSibling.textContent = '🗺️ Level ';
   bestText.previousSibling.textContent = '🏆 Cleared ';
   bestText.parentElement.title = 'Levels you have cleared';
-  document.title = 'Levels - Defenders of the Data';
+  document.title = 'Levels - RED';
 } else {
-  document.title = 'Endless - Defenders of the Data';
+  document.title = 'Endless - RED';
 }
 
 let state;
@@ -752,11 +752,11 @@ function drawEmoji(emoji, x, y, size) {
 }
 
 function drawBoard() {
-  ctx.fillStyle = '#0a1030';
+  ctx.fillStyle = '#300a10';
   ctx.fillRect(0, 0, canvas.width, canvas.height);
 
   // Grid
-  ctx.strokeStyle = 'rgba(46, 230, 255, 0.06)';
+  ctx.strokeStyle = 'rgba(255, 46, 77, 0.06)';
   ctx.lineWidth = 1;
   ctx.beginPath();
   for (let x = 0; x <= canvas.width; x += TILE) { ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); }
@@ -768,10 +768,10 @@ function drawBoard() {
   ctx.lineCap = 'round';
   ctx.beginPath();
   WAYPOINTS.forEach((p, i) => (i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)));
-  ctx.strokeStyle = '#1a2560';
+  ctx.strokeStyle = '#601a25';
   ctx.lineWidth = TILE * 0.95;
   ctx.stroke();
-  ctx.strokeStyle = 'rgba(46, 230, 255, 0.25)';
+  ctx.strokeStyle = 'rgba(255, 46, 77, 0.25)';
   ctx.lineWidth = 2;
   ctx.setLineDash([8, 10]);
   ctx.lineDashOffset = -state.time * 30;
@@ -783,9 +783,9 @@ function drawCore() {
   const pulse = 1 + Math.sin(state.time * 3) * 0.05;
   ctx.save();
   ctx.shadowBlur = 25;
-  ctx.shadowColor = state.coreFlash > 0 ? '#ff3d8b' : '#2ee6ff';
-  ctx.fillStyle = state.coreFlash > 0 ? `rgba(255, 61, 139, ${0.3 + state.coreFlash * 0.5})` : 'rgba(46, 230, 255, 0.18)';
-  ctx.strokeStyle = state.coreFlash > 0 ? '#ff3d8b' : '#2ee6ff';
+  ctx.shadowColor = state.coreFlash > 0 ? '#ff3d8b' : '#ff2e4d';
+  ctx.fillStyle = state.coreFlash > 0 ? `rgba(255, 61, 139, ${0.3 + state.coreFlash * 0.5})` : 'rgba(255, 46, 77, 0.18)';
+  ctx.strokeStyle = state.coreFlash > 0 ? '#ff3d8b' : '#ff2e4d';
   ctx.lineWidth = 3;
   ctx.beginPath();
   ctx.arc(CORE.x, CORE.y, 34 * pulse, 0, Math.PI * 2);
@@ -794,7 +794,7 @@ function drawCore() {
   ctx.restore();
   drawEmoji('💾', CORE.x, CORE.y + 2, 32);
   ctx.font = 'bold 11px Nunito, sans-serif';
-  ctx.fillStyle = '#e8f1ff';
+  ctx.fillStyle = '#ffe8ea';
   ctx.fillText('DATA CORE', CORE.x, CORE.y + 50);
 }
 
@@ -814,7 +814,7 @@ function drawTower(type, x, y, alpha = 1, level = 1) {
   const info = TOWERS[type];
   ctx.save();
   ctx.globalAlpha = alpha;
-  ctx.fillStyle = '#0e1538';
+  ctx.fillStyle = '#2e0a10';
   ctx.strokeStyle = info.color;
   ctx.lineWidth = 2.5;
   ctx.shadowBlur = state.overclock > 0 ? 22 : 10;
@@ -853,7 +853,7 @@ function drawEnemy(e) {
     ctx.arc(e.x + 11, e.y - 10, 7, 0, Math.PI * 2);
     ctx.fill();
     ctx.font = 'bold 11px Nunito, sans-serif';
-    ctx.fillStyle = '#070b1f';
+    ctx.fillStyle = '#140306';
     ctx.fillText('?', e.x + 11, e.y - 9);
   }
 
@@ -932,10 +932,10 @@ function drawHint() {
   ctx.font = 'bold 16px Nunito, sans-serif';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.fillStyle = 'rgba(7, 11, 31, 0.75)';
+  ctx.fillStyle = 'rgba(20, 3, 6, 0.75)';
   const w = ctx.measureText(hint).width + 30;
   ctx.fillRect(canvas.width / 2 - w / 2, canvas.height - 36, w, 28);
-  ctx.fillStyle = '#e8f1ff';
+  ctx.fillStyle = '#ffe8ea';
   ctx.fillText(hint, canvas.width / 2, canvas.height - 22);
 }
 
