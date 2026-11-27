@@ -11,12 +11,12 @@
 
 const ACCESS_KEY = 'defenders-of-data-access';
 const ACCESS_OPTIONS = [
-  { id: 'extraTime', emoji: '⏱️', name: 'Extra time', text: 'Every timer lasts twice as long, so you can read and think at your own pace.' },
-  { id: 'bigText', emoji: '🔤', name: 'Bigger text', text: 'Makes words and buttons larger and easier to read.' },
-  { id: 'calm', emoji: '🌙', name: 'Calm mode', text: 'Turns off flashing, shaking and bouncing animations.' },
-  { id: 'readAloud', emoji: '🗣️', name: 'Read aloud', text: 'Reads questions, messages and explanations out loud, and each button you move to with the keyboard.' },
-  { id: 'easyFont', emoji: '📖', name: 'Easy-read font', text: 'Swaps the blocky pixel letters for a plain font that is easier to read, including with dyslexia.' },
-  { id: 'contrast', emoji: '🌓', name: 'High contrast', text: 'Solid dark backgrounds, brighter text and thicker outlines around what you have selected.' },
+  { id: 'extraTime', icon: 'timer', name: 'Extra time', text: 'Every timer lasts twice as long, so you can read and think at your own pace.' },
+  { id: 'bigText', icon: 'a-large-small', name: 'Bigger text', text: 'Makes words and buttons larger and easier to read.' },
+  { id: 'calm', icon: 'moon', name: 'Calm mode', text: 'Turns off flashing, shaking and bouncing animations.' },
+  { id: 'readAloud', icon: 'volume-2', name: 'Read aloud', text: 'Reads questions, messages and explanations out loud, and each button you move to with the keyboard.' },
+  { id: 'easyFont', icon: 'book-open', name: 'Easy-read font', text: 'Swaps the blocky pixel letters for a plain font that is easier to read, including with dyslexia.' },
+  { id: 'contrast', icon: 'contrast', name: 'High contrast', text: 'Solid dark backgrounds, brighter text and thicker outlines around what you have selected.' },
 ];
 
 let access = { extraTime: false, bigText: false, calm: false, readAloud: false, easyFont: false, contrast: false };
@@ -49,7 +49,7 @@ function fillAccessList(list) {
   for (const option of ACCESS_OPTIONS) {
     const row = document.createElement('label');
     row.className = 'access-option';
-    row.innerHTML = `<span class="access-emoji" aria-hidden="true">${option.emoji}</span>
+    row.innerHTML = `<span class="access-emoji" aria-hidden="true">${icon(option.icon)}</span>
       <span class="access-text"><strong>${option.name}</strong><span>${option.text}</span></span>
       <input type="checkbox" role="switch" class="access-switch">`;
     const input = row.querySelector('input');
@@ -138,10 +138,10 @@ function openAccessPanel() {
     dialog.id = 'dlg-access';
     dialog.className = 'panel';
     dialog.setAttribute('aria-labelledby', 'access-title');
-    dialog.innerHTML = `<h2 id="access-title">♿ Accessibility</h2>
+    dialog.innerHTML = `<h2 id="access-title">${icon('accessibility')} Accessibility</h2>
       <p>Make the game work for you. These settings apply to all three games.</p>
       <div class="access-list" data-in-game="1"></div>
-      <p class="access-reload" hidden>⏱️ Extra time starts the next time you open a game.</p>
+      <p class="access-reload" hidden>${icon('timer')} Extra time starts the next time you open a game.</p>
       <p class="access-note">Everything also works with just a keyboard: <kbd>Tab</kbd> to move, <kbd>Enter</kbd> to choose, <kbd>Esc</kbd> to close.</p>
       <button class="btn btn-primary close-btn">Done</button>`;
     fillAccessList(dialog.querySelector('.access-list'));
@@ -162,7 +162,7 @@ addEventListener('DOMContentLoaded', () => {
     btn.id = 'btn-access-game';
     btn.title = 'Accessibility';
     btn.setAttribute('aria-label', 'Accessibility settings');
-    btn.textContent = '♿';
+    btn.innerHTML = icon('accessibility');
     btn.addEventListener('click', openAccessPanel);
     mute.after(btn);
   }

@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { BackHandler, Platform, StyleSheet, View } from 'react-native';
+import { BackHandler, Linking, Platform, StyleSheet, View } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 
@@ -49,6 +49,15 @@ function NativeGame() {
       overScrollMode="never"
       style={styles.fill}
       onNavigationStateChange={(nav) => { canGoBack.current = nav.canGoBack; }}
+      // News and help links (https://...) open in the phone's browser, so the game stays where you left it
+      onShouldStartLoadWithRequest={(req) => {
+        if (/^https?:\/\//.test(req.url)) {
+          Linking.openURL(req.url);
+          return false;
+        }
+        return true;
+      }}
+      onOpenWindow={(e) => { if (/^https?:\/\//.test(e.nativeEvent.targetUrl)) Linking.openURL(e.nativeEvent.targetUrl); }}
     />
   );
 }

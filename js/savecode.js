@@ -64,16 +64,16 @@ saveEl('save-copy').addEventListener('click', async () => {
   } catch {
     document.execCommand('copy'); // older browsers
   }
-  saveMessage('✅ Copied! Paste it somewhere safe, like a note to yourself. Anyone with this code can load your progress.', true);
+  saveMessage('Copied! Paste it somewhere safe, like a note to yourself. Anyone with this code can load your progress.', true);
 });
 
 saveEl('save-load').addEventListener('click', async () => {
   const saves = await readSaveCode(saveEl('save-load-box').value);
-  if (!saves) return saveMessage('❌ That code doesn\'t work. Make sure you copied all of it, starting with DOD1-', false);
+  if (!saves) return saveMessage('That code doesn\'t work. Make sure you copied all of it, starting with DOD1-', false);
   if (!confirm('Load this save code? It replaces all the progress on this computer.')) return;
   // Clear this computer's saves first, so nothing old gets mixed in
   for (const key of Object.keys(localStorage)) if (key.startsWith(SAVE_PREFIX)) localStorage.removeItem(key);
   for (const [key, value] of Object.entries(saves)) localStorage.setItem(key, value);
-  saveMessage('✅ Loaded! Starting the game with your progress...', true);
+  saveMessage('Loaded! Starting the game with your progress...', true);
   setTimeout(() => location.reload(), 1200);
 });

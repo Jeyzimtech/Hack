@@ -24,20 +24,21 @@
           <rect x="48" y="64" width="4" height="9" class="lock-hole"/>
         </svg>
       </div>
+      <p class="kicker" aria-hidden="true">// CYBER DEFENSE TRAINING</p>
       <h1>
-        <span class="title-big">RED</span>
+        <span class="title-big">RED<span class="cursor" aria-hidden="true">_</span></span>
       </h1>
-      <p class="tagline">Hackers are coming for your data.<br>Build your defenses. Learn to stay safe online.</p>
+      <p class="tagline"><span class="prompt" aria-hidden="true">&gt; </span>Hackers are coming for your data.<br>Build your defenses. Learn to stay safe online.</p>
     </div>
 
     <nav class="menu" aria-label="Main menu">
-      <button class="btn btn-primary" id="btn-play">&#9654; PLAY</button>
+      <button class="btn btn-primary" id="btn-play"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg> PLAY</button>
       <button class="btn coder-btn" id="btn-coder"><span class="coder-mini" id="coder-mini" aria-hidden="true"></span>My Coder</button>
-      <button class="btn cert-btn" id="btn-cert">🏆 Certificate <span class="cert-btn-count"></span></button>
-      <button class="btn" id="btn-why">Why It Matters</button>
+      <button class="btn cert-btn" id="btn-cert"><svg class="icon" aria-hidden="true"><use href="#i-trophy"/></svg> Certificate <span class="cert-btn-count"></span></button>
+      <button class="btn" id="btn-why"><svg class="icon" aria-hidden="true"><use href="#i-shield-alert"/></svg> Why It Matters</button>
       <div class="menu-row">
-        <button class="btn" id="btn-save">💾 Save Code</button>
-        <button class="btn" id="btn-access">♿ Accessibility</button>
+        <button class="btn" id="btn-save"><svg class="icon" aria-hidden="true"><use href="#i-save"/></svg> Save Code</button>
+        <button class="btn" id="btn-access"><svg class="icon" aria-hidden="true"><use href="#i-accessibility"/></svg> Accessibility</button>
       </div>
     </nav>
 
@@ -48,7 +49,7 @@
 
   <!-- Why It Matters -->
   <dialog id="dlg-why" class="panel" aria-labelledby="why-title">
-    <h2 id="why-title">Why It Matters</h2>
+    <h2 id="why-title"><svg class="icon" aria-hidden="true"><use href="#i-shield-alert"/></svg> Why It Matters</h2>
     <p>Teens spend hours online every day, and scammers know it. One bad click can leak your passwords, your photos or your location.</p>
     <ul class="facts">
       <li><strong>$12.5 billion</strong> was lost to fraud reported to the U.S. FTC in 2024. <a class="source" href="https://www.ftc.gov/news-events/news/press-releases/2025/03/new-ftc-data-show-big-jump-reported-losses-fraud-125-billion-2024" target="_blank" rel="noopener">Source: FTC</a></li>
@@ -57,16 +58,28 @@
     </ul>
     <p>Every tower, defender and guardian in this game is a real habit you can use today. Defend the game, then defend yourself!</p>
 
+    <!-- Zimbabwe: recent hacking stories, the law, and where to get help -->
+    <h3 class="zw-title"><svg class="flag" aria-hidden="true"><use href="#i-flag-zw"/></svg> Cybersecurity in Zimbabwe</h3>
+    <p class="zw-sub">It's happening close to home too. Recent stories:</p>
+    <ul class="facts zw-news">
+      <li><strong>WhatsApp takeovers (2026):</strong> the Government, POTRAZ and the ZRP Cyber Crime Division are investigating a wave of WhatsApp Business accounts being taken over, often through SIM swaps and people being tricked into sharing their code. <em>Habit: turn on WhatsApp two-step verification and never share a code.</em> <a class="source" href="https://www.heraldonline.co.zw/government-probes-whatsapp-business-account-takeovers/" target="_blank" rel="noopener">Source: The Herald</a></li>
+      <li><strong>Hijacking scam in court (Jan 2026):</strong> two people from Harare went to court over a WhatsApp hijacking scam. <a class="source" href="https://allafrica.com/stories/202601290238.html" target="_blank" rel="noopener">Source: AllAfrica</a></li>
+      <li><strong>Econet (Jan 2025):</strong> a hacker claimed to be selling a database of about 850,000 Econet customer records online. Econet had not confirmed it. <a class="source" href="https://zambianobserver.com/econet-wireless-zimbabwe-hit-by-data-breach-as-hacker-threatens-to-sell-customer-database/" target="_blank" rel="noopener">Source: Zambian Observer</a></li>
+      <li><strong>ZB Financial Holdings (Aug 2024):</strong> hit by ransomware, with customer and company data leaked to the internet. <a class="source" href="https://www.techzim.co.zw/2024/08/zb-financial-holdings-hacked-for-ransom-customer-operations-data-leaked-to-the-internet/" target="_blank" rel="noopener">Source: Techzim</a></li>
+      <li><strong>The law:</strong> the <strong>Cyber and Data Protection Act</strong> (in force since 2022) protects your personal data, and makes POTRAZ the Data Protection Authority. <a class="source" href="https://www.techzim.co.zw/zimbabwe-cyber-and-data-protection-act" target="_blank" rel="noopener">Source: Techzim</a></li>
+    </ul>
+
     <!-- Real-Life Missions (missions.js): do them for real and earn stars -->
-    <h3 class="missions-title">🎯 Real-Life Missions <span class="missions-count" id="missions-count"></span></h3>
+    <h3 class="missions-title"><span><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg> Real-Life Missions</span> <span class="missions-count" id="missions-count"></span></h3>
     <p class="missions-sub">Do these in real life, then check them off for stars in the Coder Locker.</p>
     <div class="missions" id="missions-list"></div>
     <div class="help-line">
-      <p>🚨 <strong>Got scammed or feel unsafe online?</strong> Tell a trusted adult right away. It's never your fault, and you won't be in trouble for asking for help.</p>
+      <p><svg class="icon" aria-hidden="true"><use href="#i-siren"/></svg> <strong>Got scammed or feel unsafe online?</strong> Tell a trusted adult right away. It's never your fault, and you won't be in trouble for asking for help.</p>
       <ul>
         <li>Report scams: <a href="https://reportfraud.ftc.gov" target="_blank" rel="noopener">ReportFraud.ftc.gov</a></li>
         <li>Someone threatening to share your photos? <a href="https://takeitdown.ncmec.org" target="_blank" rel="noopener">Take It Down</a> helps get them removed, and the <a href="https://report.cybertip.org" target="_blank" rel="noopener">CyberTipline</a> takes reports.</li>
         <li>Personal info stolen? <a href="https://identitytheft.gov" target="_blank" rel="noopener">IdentityTheft.gov</a> gives you a step-by-step recovery plan.</li>
+        <li><svg class="flag" aria-hidden="true"><use href="#i-flag-zw"/></svg> <strong>In Zimbabwe:</strong> report cybercrime to the <strong>Zimbabwe Republic Police (ZRP)</strong> and to <a href="https://www.potraz.gov.zw" target="_blank" rel="noopener">POTRAZ</a>. Here's <a href="https://fingaz.co.zw/2026/04/02/reporting-cybercrime-who-to-contact-and-how" target="_blank" rel="noopener">who to contact and how</a>.</li>
       </ul>
     </div>
     <button class="btn btn-primary close-btn">Let's go!</button>
@@ -74,22 +87,22 @@
 
   <!-- Save Code: move your progress to another computer, no account needed (savecode.js) -->
   <dialog id="dlg-save" class="panel save-panel" aria-labelledby="save-title">
-    <h2 id="save-title">💾 Save Code</h2>
+    <h2 id="save-title"><svg class="icon" aria-hidden="true"><use href="#i-save"/></svg> Save Code</h2>
     <p>No account needed! Copy this code, then load it on another computer to bring your stars, coder and progress with you.</p>
     <label class="save-label" for="save-code">Your save code</label>
     <textarea id="save-code" class="save-box" rows="3" readonly></textarea>
-    <button class="btn btn-primary save-btn" id="save-copy">📋 Copy my save code</button>
+    <button class="btn btn-primary save-btn" id="save-copy"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg> Copy my save code</button>
     <label class="save-label" for="save-load-box">Got a code from another computer? Paste it here:</label>
     <textarea id="save-load-box" class="save-box" rows="3" placeholder="DOD1-..." spellcheck="false"></textarea>
-    <button class="btn save-btn" id="save-load">📥 Load save code</button>
+    <button class="btn save-btn" id="save-load"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> Load save code</button>
     <p class="save-message" id="save-message" role="status" hidden></p>
-    <p class="save-tip">🔒 Keep your code private, like a password: anyone with it can load your progress.</p>
+    <p class="save-tip"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg> Keep your code private, like a password: anyone with it can load your progress.</p>
     <button class="btn close-btn">Done</button>
   </dialog>
 
   <!-- Accessibility settings for every game (access.js) -->
   <dialog id="dlg-access" class="panel" aria-labelledby="access-title">
-    <h2 id="access-title">♿ Accessibility</h2>
+    <h2 id="access-title"><svg class="icon" aria-hidden="true"><use href="#i-accessibility"/></svg> Accessibility</h2>
     <p>Make the game work for you. These settings apply to all three games.</p>
     <div class="access-list" id="access-list"></div>
     <p class="access-note">Everything also works with just a keyboard: <kbd>Tab</kbd> to move, <kbd>Enter</kbd> to choose, <kbd>Esc</kbd> to close.</p>
@@ -98,7 +111,7 @@
 
   <!-- Certified Data Defender: progress on the 3 goals, and the certificate (certificate.js) -->
   <dialog id="dlg-cert" class="panel cert-panel" aria-labelledby="cert-title">
-    <h2 id="cert-title">🏆 Certified Data Defender</h2>
+    <h2 id="cert-title"><svg class="icon" aria-hidden="true"><use href="#i-trophy"/></svg> Certified Data Defender</h2>
     <p class="cert-status" id="cert-status" aria-live="polite"></p>
     <div class="cert-overall" aria-hidden="true"><span id="cert-overall"></span></div>
     <div class="cert-goals" id="cert-goals"></div>
@@ -144,7 +157,7 @@
         </div>
         <p class="cert-number" id="cert-number"></p>
       </div>
-      <div class="cert-lock" aria-hidden="true">🔒 PREVIEW</div>
+      <div class="cert-lock" aria-hidden="true"><svg class="icon"><use href="#i-lock"/></svg> PREVIEW</div>
     </div>
 
     <div class="end-buttons">
@@ -160,22 +173,22 @@
       <h2 id="mode-title">Choose Your Mode</h2>
       <div class="modes four">
         <button class="mode-card" id="btn-tower-defense">
-          <span class="mode-emoji">🏰</span>
+          <span class="mode-emoji"><svg class="icon" aria-hidden="true"><use href="#i-castle"/></svg></span>
           <strong>Tower Defense</strong>
           <span>Build safety habits as towers and stop waves of threats before they reach your data.</span>
         </button>
         <a class="mode-card" href="clicker.html">
-          <span class="mode-emoji">🖱️</span>
+          <span class="mode-emoji"><svg class="icon" aria-hidden="true"><use href="#i-mouse-pointer-click"/></svg></span>
           <strong>Data Clicker</strong>
           <span>Click to earn bytes, hire defenders and spot scams. Keeps earning while you're away!</span>
         </a>
         <a class="mode-card" id="btn-adventure" href="adventure.html">
-          <span class="mode-emoji">⚔️</span>
+          <span class="mode-emoji"><svg class="icon" aria-hidden="true"><use href="#i-swords"/></svg></span>
           <strong>Adventure</strong>
           <span>Explore the internet, battle hackers and collect them in your Threat Index.</span>
         </a>
         <a class="mode-card" id="btn-quiz" href="quiz.html">
-          <span class="mode-emoji">📝</span>
+          <span class="mode-emoji"><svg class="icon" aria-hidden="true"><use href="#i-clipboard-check"/></svg></span>
           <strong>Quiz</strong>
           <span>Practice or take a test on any topic. See your score and review every answer.</span>
         </a>
@@ -185,15 +198,15 @@
 
     <!-- Step 2: pick how to play Tower Defense -->
     <div id="mode-td" hidden>
-      <h2>🏰 Tower Defense</h2>
+      <h2><svg class="icon" aria-hidden="true"><use href="#i-castle"/></svg> Tower Defense</h2>
       <div class="modes">
         <a class="mode-card" href="tower-defense.html#levels">
-          <span class="mode-emoji">🗺️</span>
+          <span class="mode-emoji"><svg class="icon" aria-hidden="true"><use href="#i-map"/></svg></span>
           <strong>Levels</strong>
           <span>Fight through 100 levels with a boss every 10. Pass a Security Clearance test to jump ahead.</span>
         </a>
         <a class="mode-card" href="tower-defense.html#endless">
-          <span class="mode-emoji">♾️</span>
+          <span class="mode-emoji"><svg class="icon" aria-hidden="true"><use href="#i-infinity"/></svg></span>
           <strong>Endless</strong>
           <span>The waves never stop and get tough fast. How long can you survive?</span>
         </a>
@@ -223,8 +236,8 @@
           <!-- Your name, above your coder (a nickname: never your real name) -->
           <div class="lk-nameplate">
             <input id="locker-name" maxlength="20" autocomplete="off" spellcheck="false" aria-label="Your coder's name" aria-describedby="locker-name-tip">
-            <button type="button" id="locker-name-dice" title="Random name" aria-label="Pick a random name">🎲</button>
-            <p class="lk-name-tip" id="locker-name-tip">✏️ Click to rename. Use a nickname, never your real name!</p>
+            <button type="button" id="locker-name-dice" title="Random name" aria-label="Pick a random name"><svg class="icon" aria-hidden="true"><use href="#i-dices"/></svg></button>
+            <p class="lk-name-tip" id="locker-name-tip"><svg class="icon" aria-hidden="true"><use href="#i-pencil"/></svg> Click to rename. Use a nickname, never your real name!</p>
           </div>
           <div class="lk-preview" id="locker-preview"></div>
           <div class="lk-podium" aria-hidden="true"></div>
@@ -242,6 +255,18 @@
 
   <div id="toast" role="status" aria-live="polite"></div>
 
+  <!-- Welcome: a short boot-up screen when the game opens (boot.js). Tap, click or press any key to skip. -->
+  <div id="boot" class="boot" hidden>
+    <div class="boot-box" role="dialog" aria-modal="true" aria-labelledby="boot-title">
+      <p class="boot-studio">JEYZIMTECH <span>presents</span></p>
+      <h2 class="boot-title" id="boot-title">RED<span class="cursor" aria-hidden="true">_</span></h2>
+      <pre class="boot-log" id="boot-log" aria-live="polite"></pre>
+      <button class="btn btn-primary boot-go" id="boot-go">ENTER &#9654;</button>
+      <p class="boot-skip">Tap or press any key to skip</p>
+    </div>
+  </div>
+
+  <script src="js/icons.js"></script>
   <script src="js/access.js"></script>
   <script src="js/i18n.js"></script>
   <script src="js/background.js"></script>
@@ -252,5 +277,6 @@
   <script src="js/missions.js"></script>
   <script src="js/adventure-data.js"></script>
   <script src="js/certificate.js"></script>
+  <script src="js/boot.js"></script>
 </body>
 </html>

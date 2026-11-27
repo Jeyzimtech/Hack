@@ -47,7 +47,7 @@ function makeTile(item, label) {
   tile.innerHTML = `
     <span class="lk-art">${tileArt(item)}</span>
     ${label ? `<span class="lk-label">${label}</span>` : ''}
-    ${item.event && lockerSlot !== DREAM.id ? '<span class="lk-event" title="Dream Shop item">✨</span>' : ''}
+    ${item.event && lockerSlot !== DREAM.id ? '<span class="lk-event" title="Dream Shop item"><svg class="icon" aria-hidden="true"><use href="#i-sparkles"/></svg></span>' : ''}
     ${wearing ? (lockerSlot === null ? '' : '<span class="lk-check" title="Equipped">✓</span>') : owned ? '' : `<span class="lk-price">★ ${item.price}</span>`}
     <span class="lk-name"></span>`;
   tile.querySelector('.lk-name').textContent = item.name;
@@ -60,7 +60,7 @@ function renderLocker() {
   const tab = lockerSlot === DREAM.id ? DREAM : SLOTS.find(s => s.id === lockerSlot);
   lockerDialog.classList.toggle('dream', lockerSlot === DREAM.id);
   lockerEl('locker-back').hidden = !browsing;
-  lockerEl('coder-title').textContent = browsing ? (tab.event ? '✨ Dream Shop' : tab.name) : 'Locker';
+  lockerEl('coder-title').textContent = browsing ? (tab.event ? 'Dream Shop' : tab.name) : 'Locker';
   lockerEl('locker-balance').textContent = starsToSpend();
   lockerEl('locker-loadout').hidden = browsing;
   lockerEl('locker-grid').hidden = !browsing;
@@ -82,7 +82,7 @@ function renderLoadout() {
   const dreamItems = COSMETICS.filter(c => c.event === DREAM.event);
   const event = document.createElement('button');
   event.className = 'lk-tile lk-event-tile';
-  event.innerHTML = `<span class="lk-event-new">NEW!</span><span class="lk-event-icon" aria-hidden="true">✨</span>
+  event.innerHTML = `<span class="lk-event-new">NEW!</span><span class="lk-event-icon" aria-hidden="true"><svg class="icon"><use href="#i-sparkles"/></svg></span>
     <span class="lk-event-text"><strong>Dream Shop</strong><span>${dreamItems.filter(ownsCosmetic).length}/${dreamItems.length} collected</span></span>`;
   event.addEventListener('click', () => browse(DREAM.id));
   loadout.appendChild(event);
@@ -133,7 +133,7 @@ function renderDetails() {
   details.className = `lk-details ${picked.rarity || 'common'}`;
   lockerEl('locker-rarity').textContent = RARITY_NAMES[picked.rarity || 'common'];
   lockerEl('locker-item-name').textContent = picked.name;
-  lockerEl('locker-item-type').textContent = slotName(picked.slot) + (picked.event ? ' · ✨ Dream Shop' : '');
+  lockerEl('locker-item-type').textContent = slotName(picked.slot) + (picked.event ? ' · Dream Shop' : '');
   lockerEl('locker-item-note').textContent = picked.note || (owned ? 'You own this.' : 'Trying it on! Buy it to keep it.');
   action.hidden = false;
   action.className = 'lk-action';

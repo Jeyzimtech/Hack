@@ -26,11 +26,11 @@ function certGoals() {
   const caught = Math.min(CREATURES.length, (adventure.caught || []).length);
   const guardians = Math.min(GUARDIANS.length, 1 + (adventure.badges || []).length);
   return [
-    { emoji: '🏰', game: 'Tower Defense', goal: `Clear all ${CERT_LEVELS} levels`,
+    { icon: 'castle', game: 'Tower Defense', goal: `Clear all ${CERT_LEVELS} levels`,
       done: levels / CERT_LEVELS, count: `${levels}/${CERT_LEVELS} levels` },
-    { emoji: '🖱️', game: 'Data Clicker', goal: 'Earn 500K bytes',
+    { icon: 'mouse-pointer-click', game: 'Data Clicker', goal: 'Earn 500K bytes',
       done: bytes / CERT_BYTES, count: `${shortNumber(bytes)}/500K bytes` },
-    { emoji: '⚔️', game: 'Adventure', goal: `Quarantine all ${CREATURES.length} threats and unlock all ${GUARDIANS.length} guardians`,
+    { icon: 'swords', game: 'Adventure', goal: `Quarantine all ${CREATURES.length} threats and unlock all ${GUARDIANS.length} guardians`,
       done: (caught + guardians) / (CREATURES.length + GUARDIANS.length), count: `${caught}/${CREATURES.length} threats · ${guardians}/${GUARDIANS.length} guardians` },
   ];
 }
@@ -75,12 +75,12 @@ function renderCertificate() {
 
   // Progress at the top
   certEl('cert-status').textContent = earnedAt
-    ? '🎉 You did it! You\'re officially a Certified Data Defender.'
+    ? 'You did it! You\'re officially a Certified Data Defender.'
     : `Finish ${left} more goal${left > 1 ? 's' : ''} to earn your certificate. You're ${Math.floor(overall * 100)}% of the way there!`;
   certEl('cert-overall').style.width = `${overall * 100}%`;
   certEl('cert-goals').innerHTML = goals.map(g => `
     <div class="cert-goal${g.done >= 1 ? ' done' : ''}">
-      <span class="cert-goal-emoji" aria-hidden="true">${g.done >= 1 ? '✅' : g.emoji}</span>
+      <span class="cert-goal-emoji" aria-hidden="true">${icon(g.done >= 1 ? 'circle-check' : g.icon)}</span>
       <span class="cert-goal-text"><strong>${g.game}</strong><span>${g.goal}</span>
         <span class="cert-bar" aria-hidden="true"><span style="width:${Math.min(1, g.done) * 100}%"></span></span>
         <small>${g.count}</small></span>
@@ -97,7 +97,7 @@ function renderCertificate() {
   certEl('cert-coder').innerHTML = avatarSvg();
   certEl('cert-paper').classList.toggle('locked', !earnedAt);
   certEl('cert-print').disabled = !earnedAt;
-  certEl('cert-print').textContent = earnedAt ? '🖨️ Print or save as PDF' : '🔒 Earn it to print';
+  certEl('cert-print').innerHTML = earnedAt ? `${icon('printer')} Print or save as PDF` : `${icon('lock')} Earn it to print`;
 }
 
 certEl('cert-name-input').addEventListener('input', renderCertificate);
