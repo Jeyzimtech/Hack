@@ -4,8 +4,8 @@
 
 const lockerDialog = document.getElementById('dlg-coder');
 const lockerEl = id => document.getElementById(id);
-// The Halloween tab collects every spooky item, whatever slot it goes in
-const HALLOWEEN = { id: 'halloween', name: 'Halloween', event: 'halloween' };
+// The Dream Shop tab collects every dream item, whatever slot it goes in
+const DREAM = { id: 'dream', name: 'Dream Shop', event: 'dream' };
 // Which part of the coder each tile zooms in on (an SVG viewBox). Slots not listed show the whole coder.
 const TILE_ZOOM = {
   hat: '22 2 76 76', hair: '26 12 68 68', hairColor: '26 12 68 68', glasses: '32 32 56 56', face: '30 28 60 60',
@@ -14,7 +14,7 @@ const TILE_ZOOM = {
 const RARITY_NAMES = { common: 'Common', rare: 'Rare', epic: 'Epic', legendary: 'Legendary' };
 const slotName = id => SLOTS.find(s => s.id === id).name;
 
-let lockerSlot = null; // null = your loadout; otherwise the slot (or the Halloween tab) you're browsing
+let lockerSlot = null; // null = your loadout; otherwise the slot (or the Dream Shop tab) you're browsing
 let picked = null; // the item you clicked in the grid: shown on the big coder and in the details box
 
 function showCoderMini() {
@@ -47,7 +47,7 @@ function makeTile(item, label) {
   tile.innerHTML = `
     <span class="lk-art">${tileArt(item)}</span>
     ${label ? `<span class="lk-label">${label}</span>` : ''}
-    ${item.event && lockerSlot !== HALLOWEEN.id ? '<span class="lk-event" title="Halloween item">🎃</span>' : ''}
+    ${item.event && lockerSlot !== DREAM.id ? '<span class="lk-event" title="Dream Shop item">✨</span>' : ''}
     ${wearing ? (lockerSlot === null ? '' : '<span class="lk-check" title="Equipped">✓</span>') : owned ? '' : `<span class="lk-price">★ ${item.price}</span>`}
     <span class="lk-name"></span>`;
   tile.querySelector('.lk-name').textContent = item.name;
@@ -57,10 +57,10 @@ function makeTile(item, label) {
 
 function renderLocker() {
   const browsing = lockerSlot !== null;
-  const tab = lockerSlot === HALLOWEEN.id ? HALLOWEEN : SLOTS.find(s => s.id === lockerSlot);
-  lockerDialog.classList.toggle('spooky', lockerSlot === HALLOWEEN.id);
+  const tab = lockerSlot === DREAM.id ? DREAM : SLOTS.find(s => s.id === lockerSlot);
+  lockerDialog.classList.toggle('dream', lockerSlot === DREAM.id);
   lockerEl('locker-back').hidden = !browsing;
-  lockerEl('coder-title').textContent = browsing ? (tab.event ? '🎃 Halloween' : tab.name) : 'Locker';
+  lockerEl('coder-title').textContent = browsing ? (tab.event ? '✨ Dream Shop' : tab.name) : 'Locker';
   lockerEl('locker-balance').textContent = starsToSpend();
   lockerEl('locker-loadout').hidden = browsing;
   lockerEl('locker-grid').hidden = !browsing;
@@ -75,16 +75,16 @@ function renderLocker() {
   renderDetails();
 }
 
-// Your loadout: one tile per slot showing what you're wearing, plus the Halloween shop
+// Your loadout: one tile per slot showing what you're wearing, plus the Dream Shop
 function renderLoadout() {
   const loadout = lockerEl('locker-loadout');
   loadout.innerHTML = '';
-  const spooky = COSMETICS.filter(c => c.event === HALLOWEEN.event);
+  const dreamItems = COSMETICS.filter(c => c.event === DREAM.event);
   const event = document.createElement('button');
   event.className = 'lk-tile lk-event-tile';
-  event.innerHTML = `<span class="lk-event-new">NEW!</span><span class="lk-event-icon" aria-hidden="true">🎃</span>
-    <span class="lk-event-text"><strong>Halloween Shop <em class="lk-event-until">⏰ Until 11/8</em></strong><span>${spooky.filter(ownsCosmetic).length}/${spooky.length} collected</span></span>`;
-  event.addEventListener('click', () => browse(HALLOWEEN.id));
+  event.innerHTML = `<span class="lk-event-new">NEW!</span><span class="lk-event-icon" aria-hidden="true">✨</span>
+    <span class="lk-event-text"><strong>Dream Shop</strong><span>${dreamItems.filter(ownsCosmetic).length}/${dreamItems.length} collected</span></span>`;
+  event.addEventListener('click', () => browse(DREAM.id));
   loadout.appendChild(event);
 
   for (const slot of SLOTS) {
@@ -133,7 +133,7 @@ function renderDetails() {
   details.className = `lk-details ${picked.rarity || 'common'}`;
   lockerEl('locker-rarity').textContent = RARITY_NAMES[picked.rarity || 'common'];
   lockerEl('locker-item-name').textContent = picked.name;
-  lockerEl('locker-item-type').textContent = slotName(picked.slot) + (picked.event ? ' · 🎃 Halloween' : '');
+  lockerEl('locker-item-type').textContent = slotName(picked.slot) + (picked.event ? ' · ✨ Dream Shop' : '');
   lockerEl('locker-item-note').textContent = picked.note || (owned ? 'You own this.' : 'Trying it on! Buy it to keep it.');
   action.hidden = false;
   action.className = 'lk-action';
@@ -152,7 +152,7 @@ function renderDetails() {
 function browse(slotId) {
   lockerSlot = slotId;
   // Start on what you're wearing in that slot
-  picked = slotId === HALLOWEEN.id ? null : cosmetic(coder.look[slotId]);
+  picked = slotId === DREAM.id ? null : cosmetic(coder.look[slotId]);
   renderLocker();
   (lockerEl('locker-grid').querySelector('.selected') || lockerEl('locker-grid').querySelector('.lk-tile'))?.focus();
 }
@@ -163,7 +163,7 @@ function backToLoadout() {
   picked = null;
   renderLocker();
   const tiles = [...lockerEl('locker-loadout').querySelectorAll('.lk-tile')];
-  (from === HALLOWEEN.id ? tiles[0] : tiles[SLOTS.findIndex(s => s.id === from) + 1])?.focus();
+  (from === DREAM.id ? tiles[0] : tiles[SLOTS.findIndex(s => s.id === from) + 1])?.focus();
 }
 
 // Click an item: wear it if you own it, or try it on if you don't

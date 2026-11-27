@@ -280,7 +280,7 @@ kbd {
 .locker[open] { display: flex; flex-direction: column; animation: lk-in 0.28s ease-out; }
 .locker::backdrop { background: #500a15; }
 @keyframes lk-in { from { opacity: 0; transform: scale(1.04); } }
-.locker.spooky { background: radial-gradient(ellipse at 72% 42%, #ff8a2a 0%, #b03c12 28%, #4a1452 62%, #1c0828 100%); }
+.locker.dream { background: radial-gradient(ellipse at 72% 42%, #ff4d6d 0%, #a3123a 30%, #4a1452 64%, #1c0828 100%); }
 
 /* Diagonal stripes and a soft vignette over the background */
 .lk-bg {
@@ -440,7 +440,7 @@ kbd {
 .lk-check { color: #0a2a10; background: #5ef08a; padding: 0.25rem 0.45rem; }
 .lk-event { right: auto; left: 0.3rem; top: auto; bottom: 2.3rem; font-size: 1rem; padding: 0; }
 
-/* The Halloween Shop tile on the loadout */
+/* The Dream Shop tile on the loadout */
 .lk-event-tile {
   grid-column: 1 / -1;
   aspect-ratio: auto;
@@ -450,7 +450,7 @@ kbd {
   gap: 1rem;
   padding: 0.8rem 1.2rem;
   text-align: left;
-  background: linear-gradient(100deg, #ff9a2e, #d9480f 45%, #5a1670);
+  background: linear-gradient(100deg, #ff4d6d, #a3123a 45%, #5a1670);
 }
 .lk-event-icon { font-size: 3.2rem; filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.4)); animation: lk-bob 2.4s ease-in-out infinite; }
 .lk-event-text strong { display: block; font-family: var(--lk-font); font-weight: 400; font-size: clamp(1.4rem, 2.6vw, 2rem); text-transform: uppercase; line-height: 1; }

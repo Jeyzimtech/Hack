@@ -22,7 +22,7 @@ const SLOTS = [
 ];
 
 // Price is in stars. 0 = free for everyone. Rarity just changes the card's border color.
-// event: 'halloween' items also show up in the Locker's Halloween tab.
+// event: 'dream' items also show up in the Locker's Halloween tab.
 const COSMETICS = [
   // Outfits: each one is drawn differently. Most use your outfit color somewhere.
   { id: 'outfit-hoodie', slot: 'outfit', name: 'Hoodie', price: 0 },
@@ -36,20 +36,20 @@ const COSMETICS = [
   { id: 'outfit-armor', slot: 'outfit', name: 'Knight Armor', price: 70, rarity: 'epic' },
   { id: 'outfit-hero', slot: 'outfit', name: 'Superhero Suit', price: 120, rarity: 'legendary' },
   { id: 'outfit-hacker', slot: 'outfit', name: 'Hacker', price: 150, rarity: 'legendary', note: 'The most expensive outfit in the game! A glowing hacker hoodie for an ethical hacker who uses their skills to protect people.' },
-  { id: 'outfit-skeleton', slot: 'outfit', name: 'Skeleton Suit', price: 20, event: 'halloween' },
-  { id: 'outfit-mummy', slot: 'outfit', name: 'Mummy Wraps', price: 25, event: 'halloween' },
-  { id: 'outfit-pumpkin', slot: 'outfit', name: 'Pumpkin Costume', price: 25, event: 'halloween' },
-  { id: 'outfit-witch', slot: 'outfit', name: 'Witch Robe', price: 30, rarity: 'rare', event: 'halloween' },
-  { id: 'outfit-vampire', slot: 'outfit', name: 'Vampire Cape', price: 60, rarity: 'epic', event: 'halloween' },
+  { id: 'outfit-skeleton', slot: 'outfit', name: 'Skeleton Suit', price: 20, event: 'dream' },
+  { id: 'outfit-mummy', slot: 'outfit', name: 'Mummy Wraps', price: 25, event: 'dream' },
+  { id: 'outfit-pumpkin', slot: 'outfit', name: 'Pumpkin Costume', price: 25, event: 'dream' },
+  { id: 'outfit-witch', slot: 'outfit', name: 'Witch Robe', price: 30, rarity: 'rare', event: 'dream' },
+  { id: 'outfit-vampire', slot: 'outfit', name: 'Vampire Cape', price: 60, rarity: 'epic', event: 'dream' },
 
   // Face
   { id: 'face-none', slot: 'face', name: 'Nothing', price: 0 },
   { id: 'face-freckles', slot: 'face', name: 'Freckles', price: 5 },
   { id: 'face-star', slot: 'face', name: 'Star Sticker', price: 8 },
   { id: 'face-bandaid', slot: 'face', name: 'Bandage', price: 8 },
-  { id: 'face-fangs', slot: 'face', name: 'Vampire Fangs', price: 15, event: 'halloween' },
-  { id: 'face-stitches', slot: 'face', name: 'Monster Stitches', price: 15, event: 'halloween' },
-  { id: 'face-skull', slot: 'face', name: 'Skull Face Paint', price: 30, rarity: 'rare', event: 'halloween' },
+  { id: 'face-fangs', slot: 'face', name: 'Vampire Fangs', price: 15, event: 'dream' },
+  { id: 'face-stitches', slot: 'face', name: 'Monster Stitches', price: 15, event: 'dream' },
+  { id: 'face-skull', slot: 'face', name: 'Skull Face Paint', price: 30, rarity: 'rare', event: 'dream' },
 
   // Neckwear
   { id: 'neck-none', slot: 'neck', name: 'Nothing', price: 0 },
@@ -57,7 +57,7 @@ const COSMETICS = [
   { id: 'neck-scarf', slot: 'neck', name: 'Cozy Scarf', price: 12 },
   { id: 'neck-lanyard', slot: 'neck', name: 'Security Badge', price: 15 },
   { id: 'neck-chain', slot: 'neck', name: 'Gold Chain', price: 45, rarity: 'epic' },
-  { id: 'neck-bolts', slot: 'neck', name: 'Monster Bolts', price: 15, event: 'halloween' },
+  { id: 'neck-bolts', slot: 'neck', name: 'Monster Bolts', price: 15, event: 'dream' },
 
   // Outfit colors
   { id: 'hoodie-blue', slot: 'hoodie', name: 'Classic Blue', price: 0, color: '#2f6fe0' },
@@ -97,8 +97,8 @@ const COSMETICS = [
   { id: 'skin-3', slot: 'skin', name: 'Tone 3', price: 0, color: '#d39b72' },
   { id: 'skin-4', slot: 'skin', name: 'Tone 4', price: 0, color: '#a86e4a' },
   { id: 'skin-5', slot: 'skin', name: 'Tone 5', price: 0, color: '#6e4630' },
-  { id: 'skin-zombie', slot: 'skin', name: 'Zombie Green', price: 20, color: '#9ccf8a', event: 'halloween' },
-  { id: 'skin-ghost', slot: 'skin', name: 'Ghostly Pale', price: 20, color: '#eef2fa', event: 'halloween' },
+  { id: 'skin-zombie', slot: 'skin', name: 'Zombie Green', price: 20, color: '#9ccf8a', event: 'dream' },
+  { id: 'skin-ghost', slot: 'skin', name: 'Ghostly Pale', price: 20, color: '#eef2fa', event: 'dream' },
 
   // Headwear
   { id: 'hat-none', slot: 'hat', name: 'Nothing', price: 0 },
@@ -108,9 +108,9 @@ const COSMETICS = [
   { id: 'hat-catears', slot: 'hat', name: 'Cat Ears', price: 20 },
   { id: 'hat-hood', slot: 'hat', name: 'Hood Up', price: 25, rarity: 'rare' },
   { id: 'hat-crown', slot: 'hat', name: 'Crown', price: 120, rarity: 'legendary' },
-  { id: 'hat-horns', slot: 'hat', name: 'Devil Horns', price: 20, event: 'halloween' },
-  { id: 'hat-witch', slot: 'hat', name: 'Witch Hat', price: 30, rarity: 'rare', event: 'halloween' },
-  { id: 'hat-pumpkin', slot: 'hat', name: 'Pumpkin Head', price: 50, rarity: 'epic', event: 'halloween' },
+  { id: 'hat-horns', slot: 'hat', name: 'Devil Horns', price: 20, event: 'dream' },
+  { id: 'hat-witch', slot: 'hat', name: 'Witch Hat', price: 30, rarity: 'rare', event: 'dream' },
+  { id: 'hat-pumpkin', slot: 'hat', name: 'Pumpkin Head', price: 50, rarity: 'epic', event: 'dream' },
 
   // Eyewear
   { id: 'glasses-none', slot: 'glasses', name: 'Nothing', price: 0 },
@@ -119,7 +119,7 @@ const COSMETICS = [
   { id: 'glasses-shades', slot: 'glasses', name: 'Sunglasses', price: 15 },
   { id: 'glasses-pixel', slot: 'glasses', name: 'Pixel Shades', price: 30, rarity: 'rare' },
   { id: 'glasses-visor', slot: 'glasses', name: 'Cyber Visor', price: 50, rarity: 'epic' },
-  { id: 'glasses-mask', slot: 'glasses', name: 'Masquerade Mask', price: 20, event: 'halloween' },
+  { id: 'glasses-mask', slot: 'glasses', name: 'Masquerade Mask', price: 20, event: 'dream' },
 
   // Laptops
   { id: 'laptop-silver', slot: 'laptop', name: 'Silver', price: 0, color: '#b9c3d6' },
@@ -127,7 +127,7 @@ const COSMETICS = [
   { id: 'laptop-stickers', slot: 'laptop', name: 'Sticker Bomb', price: 15, color: '#b9c3d6', stickers: true },
   { id: 'laptop-neon', slot: 'laptop', name: 'Neon Rig', price: 35, color: '#121733', neon: true, rarity: 'rare' },
   { id: 'laptop-gold', slot: 'laptop', name: 'Gold Laptop', price: 100, color: 'gold', rarity: 'legendary' },
-  { id: 'laptop-spooky', slot: 'laptop', name: 'Spooky Laptop', price: 25, color: '#1a1420', spooky: true, event: 'halloween' },
+  { id: 'laptop-spooky', slot: 'laptop', name: 'Spooky Laptop', price: 25, color: '#1a1420', spooky: true, event: 'dream' },
   { id: 'laptop-none', slot: 'laptop', name: 'No Laptop', price: 0, none: true },
 
   // Backgrounds
@@ -138,9 +138,9 @@ const COSMETICS = [
   { id: 'bg-circuit', slot: 'bg', name: 'Circuit Board', price: 30, pattern: 'circuit', rarity: 'rare' },
   { id: 'bg-matrix', slot: 'bg', name: 'Code Rain', price: 45, pattern: 'matrix', rarity: 'epic' },
   { id: 'bg-galaxy', slot: 'bg', name: 'Galaxy', price: 80, pattern: 'galaxy', rarity: 'epic' },
-  { id: 'bg-haunted', slot: 'bg', name: 'Haunted Night', price: 25, pattern: 'haunted', event: 'halloween' },
-  { id: 'bg-patch', slot: 'bg', name: 'Pumpkin Patch', price: 30, pattern: 'patch', event: 'halloween' },
-  { id: 'bg-graveyard', slot: 'bg', name: 'Graveyard', price: 40, pattern: 'graveyard', rarity: 'rare', event: 'halloween' },
+  { id: 'bg-haunted', slot: 'bg', name: 'Haunted Night', price: 25, pattern: 'haunted', event: 'dream' },
+  { id: 'bg-patch', slot: 'bg', name: 'Pumpkin Patch', price: 30, pattern: 'patch', event: 'dream' },
+  { id: 'bg-graveyard', slot: 'bg', name: 'Graveyard', price: 40, pattern: 'graveyard', rarity: 'rare', event: 'dream' },
 
   // Sidekicks
   { id: 'pet-none', slot: 'pet', name: 'Nobody', price: 0 },
@@ -149,11 +149,11 @@ const COSMETICS = [
   { id: 'pet-robot', slot: 'pet', name: 'Robo Buddy', price: 35, emoji: '🤖', rarity: 'rare' },
   { id: 'pet-owl', slot: 'pet', name: 'Night Owl', price: 50, emoji: '🦉', rarity: 'epic' },
   { id: 'pet-dragon', slot: 'pet', name: 'Data Dragon', price: 200, emoji: '🐉', rarity: 'legendary' },
-  { id: 'pet-ghost', slot: 'pet', name: 'Friendly Ghost', price: 15, emoji: '👻', event: 'halloween' },
-  { id: 'pet-bat', slot: 'pet', name: 'Bat', price: 15, emoji: '🦇', event: 'halloween' },
-  { id: 'pet-spider', slot: 'pet', name: 'Spider', price: 20, emoji: '🕷️', event: 'halloween' },
-  { id: 'pet-blackcat', slot: 'pet', name: 'Black Cat', price: 25, emoji: '🐈‍⬛', event: 'halloween' },
-  { id: 'pet-jack', slot: 'pet', name: 'Jack-o-Lantern', price: 35, emoji: '🎃', rarity: 'rare', event: 'halloween' },
+  { id: 'pet-ghost', slot: 'pet', name: 'Friendly Ghost', price: 15, emoji: '👻', event: 'dream' },
+  { id: 'pet-bat', slot: 'pet', name: 'Bat', price: 15, emoji: '🦇', event: 'dream' },
+  { id: 'pet-spider', slot: 'pet', name: 'Spider', price: 20, emoji: '🕷️', event: 'dream' },
+  { id: 'pet-blackcat', slot: 'pet', name: 'Black Cat', price: 25, emoji: '🐈‍⬛', event: 'dream' },
+  { id: 'pet-jack', slot: 'pet', name: 'Jack-o-Lantern', price: 35, emoji: '🎃', rarity: 'rare', event: 'dream' },
 ];
 
 const cosmetic = id => COSMETICS.find(item => item.id === id);
