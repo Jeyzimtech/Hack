@@ -363,8 +363,9 @@ body.adventure { display: flex; flex-direction: column; height: 100vh; }
 /* ---------- Phones: a short top bar ----------
    The full bar wrapped onto 5 rows and covered a third of the screen.
    Here it's 2 rows: buttons on top, then the zone, your data and badges.
-   On touch screens Sprint floats above the A button instead, where your thumb is. */
-@media (max-width: 760px) {
+   On touch screens Sprint floats above the A button instead, where your thumb is.
+   Phones turned sideways (short screens) get the same short bar, so the map gets the room. */
+@media (max-width: 760px), (max-height: 500px) {
   body.adventure { height: 100dvh; }
   body.adventure .hud { gap: 0.3rem 0.35rem; padding: 0.35rem 0.5rem; justify-content: flex-start; }
   body.adventure .hud-left, body.adventure .controls { display: contents; }

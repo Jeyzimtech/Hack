@@ -83,9 +83,18 @@ h1 {
 .title-big {
   font-size: clamp(2.6rem, 10vw, 6rem);
   color: var(--gold);
-  text-shadow: 0 0 18px rgba(255, 210, 63, 0.7), 6px 6px 0 var(--pink);
+  text-shadow: none;
   letter-spacing: 0.12em;
 }
+
+/* "Developed by" credit at the bottom of the title screen */
+.credit {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-dim);
+  letter-spacing: 0.04em;
+}
+.credit strong { color: var(--cyan); font-weight: 800; }
 
 .tagline {
   margin: 0;
@@ -1286,6 +1295,24 @@ html.calm *, html.calm *::before, html.calm *::after {
   .menu { gap: 0.55rem; }
   .menu .btn { padding-top: 0.7rem; padding-bottom: 0.7rem; }
   .menu .coder-btn { padding-top: 0.35rem; padding-bottom: 0.35rem; }
+}
+
+/* Phones turned sideways: logo on the left, menu on the right, so the whole title screen fits without scrolling */
+@media (max-height: 500px) and (orientation: landscape) {
+  #title-screen {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 360px);
+    grid-template-rows: 1fr auto;
+    align-items: center;
+    align-content: center;
+    justify-content: center;
+    column-gap: 2.5rem;
+    row-gap: 0.5rem;
+  }
+  #title-screen .logo { grid-column: 1; grid-row: 1; }
+  #title-screen .menu { grid-column: 2; grid-row: 1 / span 2; width: 100%; }
+  #title-screen .hint { display: none; }
+  #title-screen .credit { grid-column: 1; grid-row: 2; }
 }
 
 /* ---------- Video player controls (demo.js) ---------- */

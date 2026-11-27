@@ -9,16 +9,10 @@
 // Load this after access.js and lang-es.js, before the game scripts.
 
 const LANG_KEY = 'defenders-of-data-lang';
+// The language button was removed, so the game is English only. A saved Spanish choice from before is cleared.
+// To bring Spanish back: restore the 🌐 button (index.html, menu.js), load lang-es.js again, and read LANG_KEY here.
 var LANG = 'en';
-try {
-  const asked = new URLSearchParams(location.search).get('lang');
-  if (asked === 'es' || asked === 'en') localStorage.setItem(LANG_KEY, asked);
-  LANG = localStorage.getItem(LANG_KEY) === 'es' ? 'es' : 'en';
-} catch { /* storage blocked */ }
-// A How to Play video can't read storage (demo-mode.js), so it uses the language of the page it plays in
-if (typeof DEMO_MODE !== 'undefined' && DEMO_MODE) {
-  try { LANG = window.parent.LANG || 'en'; } catch { /* not inside the game */ }
-}
+try { localStorage.removeItem(LANG_KEY); } catch { /* storage blocked */ }
 
 function setLanguage(lang) {
   try { localStorage.setItem(LANG_KEY, lang); } catch { /* storage blocked */ }
