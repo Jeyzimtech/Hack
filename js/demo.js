@@ -579,7 +579,8 @@ function demoApi(run) {
     }
   }
   // The answer button whose text matches (in Spanish, the button shows the translation)
-  const button = (sel, text) => [...doc.querySelectorAll(sel)].find(b => [text.trim(), tr(text).trim()].includes(b.textContent.trim()));
+  // Emojis on buttons are shown as icons (icons.js), so compare the words only
+  const button = (sel, text) => [...doc.querySelectorAll(sel)].find(b => [stripEmoji(text), stripEmoji(tr(text))].includes(stripEmoji(b.textContent)));
 
   return { say, wait, moveTo, click, hold, press, game, $, waitFor, button };
 }
