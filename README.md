@@ -12,7 +12,7 @@ RED (formerly Defenders of the Data) is a set of three browser games, plus a qui
 
 ## Why it matters
 
-Scammers target teens where they spend their time: DMs, games, social media and email. In 2024, people reported losing **$12.5 billion** to fraud to the U.S. FTC ([source](https://www.ftc.gov/news-events/news/press-releases/2025/03/new-ftc-data-show-big-jump-reported-losses-fraud-125-billion-2024)), and **phishing** was the most reported cybercrime to the FBI ([source](https://www.ic3.gov/AnnualReport/Reports/2024_IC3Report.pdf)). Most of it can be stopped with a few simple habits, like **2-step verification**, which blocks most automated attacks on your accounts ([source](https://security.googleblog.com/2019/05/new-research-how-effective-is-basic.html)).
+Scammers target teens where they spend their time: DMs, games, social media and email. In Zimbabwe, police arrested **over 1,000 suspected cybercriminals** in a 2024 operation linked to Interpol ([source](https://allafrica.com/stories/202411210662.html)), and **mobile money fraud, card cloning and identity theft** are the cybercrimes most often reported to the ZRP ([source](https://mbaretimes.com/2025/09/alarm-over-increasing-cybercrime/)). Most of it can be stopped with a few simple habits, like **2-step verification**, which blocks most automated attacks on your accounts ([source](https://security.googleblog.com/2019/05/new-research-how-effective-is-basic.html)).
 
 **In this game, every tower, defender and guardian is a real safety habit.** You win by choosing the right habit for the right threat, the same choice you make when a sketchy link shows up in your DMs.
 
@@ -45,7 +45,7 @@ Every unlock, upgrade and boss is won by **answering a safety question**, so lea
 - **Level briefings and 20 skill lessons** in Levels mode, each with a quick skill check.
 - **Remember-your-password check:** the practice password you make for the 2FA tower comes back later with a 2-step code.
 - **🎯 Real-Life Missions:** on the Why It Matters screen, players check off real actions (turn on 2FA, update your phone, set an account to private, teach a friend) for stars. The game rewards doing it for real.
-- **Where to get help:** tell a trusted adult, report scams at [ReportFraud.ftc.gov](https://reportfraud.ftc.gov), and get help with photo threats from NCMEC's [Take It Down](https://takeitdown.ncmec.org).
+- **Where to get help:** tell a trusted adult, report scams to the Zimbabwe Republic Police (995 or any police station) and [POTRAZ](https://www.potraz.gov.zw), and call **Childline Zimbabwe on 116** (free, 24 hours) about threats or bullying.
 
 ## For teachers and parents
 
@@ -53,7 +53,7 @@ RED works as a ready-made lesson: it's free, runs in any browser (including scho
 
 **A 40-minute class plan:**
 
-1. **Hook (5 min):** open **Why It Matters** together and talk about the $12.5 billion number. Has anyone gotten a weird text or DM?
+1. **Hook (5 min):** open **Why It Matters** together and talk about the Zimbabwe stories, like the WhatsApp takeovers. Has anyone gotten a weird text or DM?
 2. **Play (20 min):** students pick a game. Tower Defense Levels mode teaches a new skill every 5 levels; Data Clicker is quickest to pick up.
 3. **Check (10 min):** students take a 10-question **Quiz** in Test mode on today's topic and print or show their results. Talk about the question most people missed.
 4. **Homework (5 min):** each student does one **Real-Life Mission** at home (like turning on 2-step verification) and teaches it to someone in their family.

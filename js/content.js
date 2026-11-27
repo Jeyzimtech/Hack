@@ -1236,7 +1236,7 @@ const SKILLS = [
   {
     level: 75, emoji: '🆘', name: 'Sextortion: Know What to Do',
     lesson: 'Sextortion is when someone threatens to share private images unless you pay or send more. It\'s a crime, it\'s never your fault, and help is available.',
-    tips: ['Don\'t pay and don\'t send anything else. Stop replying', 'Screenshot, block, report, and tell a trusted adult right away', 'Services like NCMEC\'s Take It Down can help remove images'],
+    tips: ['Don\'t pay and don\'t send anything else. Stop replying', 'Screenshot, block, report, and tell a trusted adult right away', 'In Zimbabwe, call Childline on 116 (free, 24 hours) or report it to the police'],
     vocab: { emoji: '🆘', term: 'Sextortion', short: 'Threats to share private images for money', def: 'A crime where someone threatens to share private images of a person unless they pay or send more. Victims are never at fault, and trusted adults can help.', example: '"Pay $200 or I send this to all your followers."' },
     questions: [
       { prompt: 'Someone threatens to share a private photo unless you pay. What should you do?', options: [

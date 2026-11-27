@@ -1176,16 +1176,17 @@ html.calm *, html.calm *::before, html.calm *::after {
 }
 .cert-name-label input:focus { border-color: var(--cyan); outline: none; }
 
-/* The certificate: cream paper, a double gold border, navy ink */
+/* The certificate: white paper, black ink, a blue double border in a red frame */
 .cert-paper {
-  --navy: #5a1420;
-  --goldink: #a8841c;
+  --navy: #0d0d12;   /* black ink */
+  --goldink: #d01c2e; /* red */
+  --blue: #1f4fd1;
   position: relative;
   container-type: inline-size;
   aspect-ratio: 11 / 8.5;
   padding: 2.2cqw;
   color: var(--navy);
-  background: radial-gradient(ellipse at center, #fffdf6 40%, #f6ecd2 100%);
+  background: radial-gradient(ellipse at center, #ffffff 45%, #eef1f7 100%);
   border-radius: 6px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
   overflow: hidden;
@@ -1201,17 +1202,17 @@ html.calm *, html.calm *::before, html.calm *::after {
   justify-content: center;
   padding: 2cqw 5cqw;
   text-align: center;
-  border: 0.7cqw double #c9a227;
-  outline: 0.25cqw solid var(--navy);
+  border: 0.7cqw double var(--blue);
+  outline: 0.35cqw solid var(--goldink);
   outline-offset: 0.8cqw;
 }
 .cert-inner p { margin: 0; }
 .cert-watermark { position: absolute; top: 50%; left: 50%; width: 34cqw; transform: translate(-50%, -50%); fill: var(--navy); opacity: 0.045; pointer-events: none; }
-.cert-coder { position: absolute; top: 2.4cqw; right: 2.6cqw; width: 11cqw; aspect-ratio: 1; border: 0.5cqw solid #c9a227; border-radius: 50%; overflow: hidden; background: var(--navy); }
+.cert-coder { position: absolute; top: 2.4cqw; right: 2.6cqw; width: 11cqw; aspect-ratio: 1; border: 0.5cqw solid var(--goldink); border-radius: 50%; overflow: hidden; background: var(--blue); }
 .cert-shield { width: 6.5cqw; margin-bottom: 0.6cqw; }
 .cert-brand { font-family: 'Cinzel', serif; font-weight: 800; font-size: 1.6cqw; letter-spacing: 0.4em; color: var(--goldink); text-transform: uppercase; }
 .cert-heading { margin: 0.6cqw 0 1.4cqw; font-family: 'Cinzel', serif; font-weight: 800; font-size: 4.6cqw; line-height: 1.1; color: var(--navy); }
-.cert-line { font-family: Georgia, serif; font-style: italic; font-size: 1.8cqw; color: #724a51; }
+.cert-line { font-family: Georgia, serif; font-style: italic; font-size: 1.8cqw; color: #3a3a46; }
 .cert-name {
   min-width: 50cqw;
   margin: 0.3cqw 0 0.8cqw !important;
@@ -1220,7 +1221,7 @@ html.calm *, html.calm *::before, html.calm *::after {
   font-size: 7cqw;
   line-height: 1.15;
   color: var(--navy);
-  border-bottom: 0.2cqw solid #c9a227;
+  border-bottom: 0.2cqw solid var(--goldink);
   overflow-wrap: anywhere;
 }
 .cert-rank {
@@ -1229,20 +1230,20 @@ html.calm *, html.calm *::before, html.calm *::after {
   font-weight: 800;
   font-size: 3.6cqw;
   letter-spacing: 0.06em;
-  background: linear-gradient(180deg, #e3bb3f, #a8841c);
+  background: linear-gradient(90deg, var(--goldink), var(--blue));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
-.cert-body { max-width: 72cqw; font-family: Georgia, serif; font-size: 1.65cqw; line-height: 1.5; color: #663a41; }
+.cert-body { max-width: 72cqw; font-family: Georgia, serif; font-size: 1.65cqw; line-height: 1.5; color: #2a2a33; }
 .cert-footer { display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 3cqw; width: 100%; margin-top: 2cqw; }
 .cert-sign { display: flex; flex-direction: column; align-items: center; gap: 0.4cqw; }
 .cert-sign-value, .cert-signature { width: 100%; padding-bottom: 0.3cqw; border-bottom: 0.18cqw solid var(--navy); }
 .cert-sign-value { font-family: Georgia, serif; font-size: 2cqw; }
-.cert-signature { font-family: 'Great Vibes', cursive; font-size: 4cqw; line-height: 1; color: #7a1b29; }
-.cert-sign-label { font-family: 'Cinzel', serif; font-weight: 600; font-size: 1.15cqw; letter-spacing: 0.05em; color: #724a51; }
+.cert-signature { font-family: 'Great Vibes', cursive; font-size: 4cqw; line-height: 1; color: var(--blue); }
+.cert-sign-label { font-family: 'Cinzel', serif; font-weight: 600; font-size: 1.15cqw; letter-spacing: 0.05em; color: #3a3a46; }
 .cert-seal { width: 12cqw; filter: drop-shadow(0 0.4cqw 0.5cqw rgba(0, 0, 0, 0.25)); }
-.cert-number { position: absolute; bottom: 1.2cqw; left: 0; right: 0; font-family: Georgia, serif; font-size: 1.05cqw; letter-spacing: 0.1em; color: #8a8fa8; }
+.cert-number { position: absolute; bottom: 1.2cqw; left: 0; right: 0; font-family: Georgia, serif; font-size: 1.05cqw; letter-spacing: 0.1em; color: #6b6f80; }
 
 /* Not earned yet: a faded preview with a stamp */
 .cert-paper.locked .cert-inner { filter: grayscale(0.65); opacity: 0.6; }
