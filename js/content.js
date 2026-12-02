@@ -139,7 +139,7 @@ const MESSAGES = {
     {
       from: 'xoxo_brooke',
       meta: 'Direct message',
-      text: 'i can get u a $50 gift card! i just need ur full name, school and birthday for the form',
+      text: 'i can get u US$50 free data bundles! i just need ur full name, school and birthday for the form',
       flags: 'Your school and birthday help strangers find you or steal your identity. Real friends don\'t need a form.',
     },
   ],
