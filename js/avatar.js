@@ -22,7 +22,7 @@ const SLOTS = [
 ];
 
 // Price is in stars. 0 = free for everyone. Rarity just changes the card's border color.
-// event: 'dream' items also show up in the Locker's Halloween tab.
+// event: 'dream' items also show up in the Locker's Dream Shop tab.
 const COSMETICS = [
   // Outfits: each one is drawn differently. Most use your outfit color somewhere.
   { id: 'outfit-hoodie', slot: 'outfit', name: 'Hoodie', price: 0 },
