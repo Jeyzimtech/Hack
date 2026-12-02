@@ -578,7 +578,7 @@ function demoApi(run) {
       await wait(100);
     }
   }
-  // The answer button whose text matches (in Spanish, the button shows the translation)
+  // The answer button whose text matches (tr() handles any translation)
   // Emojis on buttons are shown as icons (icons.js), so compare the words only
   const button = (sel, text) => [...doc.querySelectorAll(sel)].find(b => [stripEmoji(text), stripEmoji(tr(text))].includes(stripEmoji(b.textContent)));
 

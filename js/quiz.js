@@ -136,7 +136,7 @@ function pickQuestions(topic, levelId, count) {
   return levelId === 'mixed' ? chosen.sort((a, b) => a.level - b.level) : chosen;
 }
 
-// "Right! Backups..." reads oddly when you got it wrong, so the "Right!" is left off (in Spanish too)
+// "Right! Backups..." reads oddly when you got it wrong, so the "Right!" is left off
 const whyText = option => tr(option.why).replace(/^¡?(Right|Correct|Correcto|Bien)!\s*/, '');
 
 // ---------- Step 1: choose your quiz ----------
