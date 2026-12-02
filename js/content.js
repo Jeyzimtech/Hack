@@ -928,7 +928,7 @@ const CHALLENGES = {
     },
     {
       title: 'Hacked Friend?',
-      prompt: 'Your friend\'s account messages you: "I\'m stuck, can you send me $20 on Cash App? I\'ll pay you back tomorrow". It doesn\'t sound like them. What do you do?',
+      prompt: 'Your friend\'s account messages you: "I\'m stuck, can you send me US$20 on EcoCash? I\'ll pay you back tomorrow". It doesn\'t sound like them. What do you do?',
       options: [
         { text: 'Send it, they\'re your friend', correct: false, why: 'Friends\' accounts get hacked all the time, and scammers use them to ask for money.' },
         { text: 'Call or text your friend another way to check', correct: true, why: 'Correct! Checking another way shows if it\'s really them.' },
