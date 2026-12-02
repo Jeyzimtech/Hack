@@ -49,7 +49,7 @@ Every unlock, upgrade and boss is won by **answering a safety question**, so lea
 
 ## For teachers and parents
 
-RED works as a ready-made lesson: it's free, runs in any browser (including school Chromebooks), and needs no accounts, so there's nothing to sign up for and no student data collected.
+RED works as a ready-made lesson: it's free, runs in any browser (including school computer labs and phones), and needs no accounts, so there's nothing to sign up for and no student data collected.
 
 **A 40-minute class plan:**
 
