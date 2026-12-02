@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tower Defense - RED</title>
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/td.css">
+</head>
+<body class="td">
+  <header class="hud">
+    <h1 class="sr-only">Tower Defense</h1>
+    <div class="hud-left">
+      <a class="btn btn-small" href="index.html" aria-label="Back to main menu">&#8592; Menu</a>
+      <a class="hud-coder" id="hud-coder" href="index.html#coder" title="Your coder. Spend your stars on new looks in the Coder Locker" aria-label="Your coder: open the Coder Locker"></a>
+    </div>
+    <div class="stats">
+      <span class="stat" title="Data left. If it hits 0, your data is leaked!">❤️ Data <strong id="data">20</strong></span>
+      <span class="stat" title="Bytes. Spend them on towers.">💾 Bytes <strong id="bytes">150</strong></span>
+      <span class="stat">🌊 Wave <strong id="wave">1</strong></span>
+      <span class="stat" title="Most waves you have ever survived">🏆 Best <strong id="best">0</strong></span>
+      <span class="stat streak" title="Right answers in a row. 3+ charges your Firewall Blast twice as fast!">🔥 Streak <strong id="streak">0</strong></span>
+      <span class="stat boost" id="boost-stat" title="You answered a secret message: double damage this level!" hidden>⚡ 2x Damage</span>
+    </div>
+    <div class="controls">
+      <button class="btn btn-small blast" id="btn-blast" disabled>
+        💥 Blast (B)
+        <span class="charge" aria-hidden="true"><span id="charge-fill"></span></span>
+      </button>
+      <button class="btn btn-small" id="btn-levels" title="Level map: skip ahead with a quiz (V)">🗺️ Levels</button>
+      <button class="btn btn-small" id="btn-how" title="How to play" aria-label="How to play">?</button>
+      <button class="btn btn-small" id="btn-mute" title="Sound (M)">🔊</button>
+      <button class="btn btn-small" id="btn-speed" title="Speed (F)">1x</button>
+      <button class="btn btn-small" id="btn-pause" title="Pause (P)">⏸</button>
+      <button class="btn btn-primary btn-small" id="btn-wave">Start Wave (Space)</button>
+    </div>
+  </header>
+
+  <main class="board">
+    <canvas id="board" aria-label="Game board. Threats travel along the path toward your Data Core."></canvas>
+
+    <!-- Live DM: pops up during waves while the game keeps running (dm.js) -->
+    <aside id="dm" class="dm" hidden aria-live="polite" aria-label="New message">
+      <div class="dm-head">
+        <span>💬 New message! Reply fast</span>
+        <button class="dm-close" id="dm-close" aria-label="Dismiss message">✕</button>
+      </div>
+      <div class="message" id="dm-message"></div>
+      <div class="dm-timer" id="dm-timer"><div id="dm-timer-fill"></div></div>
+      <div class="dm-replies" id="dm-replies"></div>
+      <div id="dm-result" class="result" hidden></div>
+    </aside>
+  </main>
+
+  <footer class="tower-bar" id="tower-bar" aria-label="Towers">
+    <!-- Tower buttons are added by td.js -->
+  </footer>
+
+  <!-- Scan: read a threat's message and decide what kind of threat it is -->
+  <dialog id="dlg-scan" class="panel lesson" aria-labelledby="scan-title">
+    <p class="new-tag" id="scan-title">📩 Scan: what kind of threat is this?</p>
+    <div class="message" id="scan-message"></div>
+    <div class="choices" id="scan-choices"></div>
+    <div id="scan-result" class="result" hidden></div>
+    <button class="btn btn-primary close-btn" id="scan-continue" hidden>Back to defending!</button>
+  </dialog>
+
+  <!-- Real or Scam quiz between waves -->
+  <dialog id="dlg-quiz" class="panel lesson" aria-labelledby="quiz-title">
+    <h2 id="quiz-title">Real or Scam?</h2>
+    <p class="progress" id="quiz-progress"></p>
+    <div class="message" id="quiz-message"></div>
+    <div class="choices two">
+      <button class="choice big" id="quiz-real">✅ Real</button>
+      <button class="choice big" id="quiz-scam">🚩 Scam</button>
+    </div>
+    <div id="quiz-result" class="result" hidden></div>
+    <button class="btn btn-primary close-btn" id="quiz-next" hidden>Next question</button>
+  </dialog>
+
+  <!-- Challenge to unlock a tower -->
+  <dialog id="dlg-challenge" class="panel lesson" aria-labelledby="ch-title">
+    <p class="new-tag" id="ch-tag"></p>
+    <h2 id="ch-title"></h2>
+    <p id="ch-prompt"></p>
+    <div class="choices" id="ch-options"></div>
+    <div id="ch-password" hidden>
+      <label for="ch-pw" class="pw-label">Practice password</label>
+      <input id="ch-pw" type="text" autocomplete="off" spellcheck="false" placeholder="Type a practice password...">
+      <div class="meter"><div id="ch-meter"></div></div>
+      <p class="meter-label" id="ch-meter-label"></p>
+      <ul class="rules">
+        <li id="rule-length">At least 12 characters</li>
+        <li id="rule-mix">Mix of at least 3: lowercase, UPPERCASE, numbers, symbols</li>
+        <li id="rule-common">Not a common password or word (like "password" or "qwerty")</li>
+        <li id="rule-2fa"><label><input type="checkbox" id="ch-2fa"> Turn on 2-step verification</label></li>
+      </ul>
+    </div>
+    <div id="ch-result" class="result" hidden></div>
+    <p class="tip" id="ch-tip" hidden></p>
+    <div class="end-buttons">
+      <button class="btn btn-primary" id="ch-unlock" hidden>🔓 Unlock tower!</button>
+      <button class="btn" id="ch-cancel">Not now</button>
+    </div>
+  </dialog>
+
+  <!-- Login check: log in with your practice password, then a 2-step code (password.js) -->
+  <dialog id="dlg-login" class="panel lesson" aria-labelledby="login-title">
+    <p class="new-tag">🔐 Surprise security check!</p>
+    <h2 id="login-title">Log In to Your 2FA Locks</h2>
+
+    <div id="login-step-pw">
+      <p>Hackers are trying to get in! Log in with the practice password you made when you unlocked the 2FA Lock.</p>
+      <label for="login-pw" class="pw-label">Password</label>
+      <div class="login-row">
+        <input id="login-pw" type="password" autocomplete="off" spellcheck="false" placeholder="Your practice password">
+        <button class="btn btn-small" id="login-show" aria-label="Show or hide password">Show</button>
+      </div>
+      <p class="login-error" id="login-error" role="alert"></p>
+      <div class="end-buttons">
+        <button class="btn btn-primary" id="login-go">Log in</button>
+        <button class="btn" id="login-forgot">Forgot password?</button>
+      </div>
+    </div>
+
+    <div id="login-step-code" hidden>
+      <p>Password correct! Now step 2: type the code sent to your phone.</p>
+      <div class="phone">
+        <p class="phone-from">💬 Defenders Security</p>
+        <p>Your login code is <strong id="login-phone-code"></strong>. Never share this code with anyone.</p>
+      </div>
+      <label for="login-code" class="pw-label">6-digit code</label>
+      <input id="login-code" type="text" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="000000">
+      <p class="login-error" id="login-code-error" role="alert"></p>
+      <div class="end-buttons">
+        <button class="btn btn-primary" id="login-verify">Verify</button>
+      </div>
+    </div>
+
+    <div id="login-step-done" hidden>
+      <div class="result good"><p id="login-done-text"></p></div>
+      <p class="tip">💡 Remembering your password is easy when it's a passphrase: a few random words strung together.</p>
+      <button class="btn btn-primary close-btn" id="login-done">Back to defending!</button>
+    </div>
+  </dialog>
+
+  <!-- One question: tower upgrades and the Ransomware Boss -->
+  <dialog id="dlg-question" class="panel lesson" aria-labelledby="q-title">
+    <p class="new-tag" id="q-tag"></p>
+    <h2 id="q-title"></h2>
+    <p id="q-prompt"></p>
+    <div class="message" id="q-message" hidden></div>
+    <div class="choices" id="q-options"></div>
+    <div id="q-result" class="result" hidden></div>
+    <button class="btn btn-primary close-btn" id="q-continue" hidden>Got it</button>
+  </dialog>
+
+  <!-- Between levels in Levels mode (briefing.js) -->
+  <dialog id="dlg-cleared" class="panel cleared-panel" aria-labelledby="cleared-title">
+    <div class="confetti" id="confetti" aria-hidden="true"></div>
+    <div class="cleared-coder" id="cleared-coder" aria-hidden="true"></div>
+    <h2 id="cleared-title"></h2>
+    <p class="cleared-stars" id="cleared-stars"></p>
+    <p class="center" id="cleared-praise"></p>
+    <p class="cleared-best" id="cleared-best"></p>
+    <div class="cleared-stats scores" id="cleared-stats"></div>
+    <div class="end-buttons">
+      <button class="btn btn-primary" id="cleared-next"></button>
+      <button class="btn" id="cleared-map">🗺️ Level map</button>
+    </div>
+  </dialog>
+
+  <dialog id="dlg-skill" class="panel lesson skill-panel" aria-labelledby="skill-name">
+    <p class="new-tag" id="skill-tag"></p>
+    <div class="intro-emoji" id="skill-emoji"></div>
+    <h2 id="skill-name"></h2>
+    <p id="skill-lesson"></p>
+    <ul class="skill-tips" id="skill-tips"></ul>
+    <p class="brief-head">📖 New flashcard</p>
+    <div id="skill-word"></div>
+    <div class="end-buttons">
+      <button class="btn btn-primary" id="skill-go">🧠 Take the skill check (2 questions)</button>
+    </div>
+  </dialog>
+
+  <dialog id="dlg-brief" class="panel lesson brief-panel" aria-labelledby="brief-title">
+    <p class="brief-tag" id="brief-tag"></p>
+    <h2 id="brief-title"></h2>
+    <p class="brief-head">New vocabulary</p>
+    <div class="brief-vocab" id="brief-vocab"></div>
+    <p class="brief-head">What's coming</p>
+    <div class="brief-intel" id="brief-intel"></div>
+    <ul class="brief-know" id="brief-know"></ul>
+    <div class="end-buttons">
+      <button class="btn btn-primary" id="brief-go">I know this, let's go</button>
+      <button class="btn" id="brief-study">Study the flashcards</button>
+    </div>
+  </dialog>
+
+  <!-- Tower menu: upgrade or sell (upgrade.js) -->
+  <dialog id="dlg-upgrade" class="panel" aria-labelledby="up-title">
+    <div class="intro-emoji" id="up-emoji"></div>
+    <h2 id="up-title"></h2>
+    <p class="up-stars" id="up-stars"></p>
+    <p class="up-habit" id="up-habit"></p>
+    <table class="up-stats" id="up-stats"></table>
+    <p class="tip center" id="up-note"></p>
+    <div class="end-buttons">
+      <button class="btn btn-primary" id="up-go"></button>
+      <button class="btn" id="up-sell"></button>
+      <button class="btn" id="up-close">Close</button>
+    </div>
+  </dialog>
+
+  <!-- Study: flashcards, everything you got wrong, and badges -->
+  <dialog id="dlg-study" class="panel lesson" aria-labelledby="study-title">
+    <h2 id="study-title">📚 Study</h2>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" id="tab-cards" aria-controls="panel-cards">🃏 Flashcards</button>
+      <button class="tab" role="tab" id="tab-missed" aria-controls="panel-missed">❌ Missed <span class="badge" id="missed-count">0</span></button>
+      <button class="tab" role="tab" id="tab-badges" aria-controls="panel-badges">🏅 Badges</button>
+    </div>
+
+    <section id="panel-cards" role="tabpanel" aria-labelledby="tab-cards">
+      <button class="flashcard" id="flashcard" aria-live="polite">
+        <span class="card-inner">
+          <span class="card-face card-front">
+            <span class="card-emoji" id="card-emoji"></span>
+            <span class="card-term" id="card-term"></span>
+            <span class="card-hint">Click to flip</span>
+          </span>
+          <span class="card-face card-back">
+            <span class="card-term small" id="card-term-back"></span>
+            <span class="card-def" id="card-def"></span>
+            <span class="card-example" id="card-example"></span>
+          </span>
+        </span>
+      </button>
+      <div class="card-nav">
+        <button class="btn btn-small" id="card-prev" aria-label="Previous card">◀ Prev</button>
+        <span id="card-count"></span>
+        <button class="btn btn-small" id="card-next" aria-label="Next card">Next ▶</button>
+      </div>
+      <p class="tip center">Keys: ← → to switch cards, Space to flip</p>
+      <p class="tip center" id="cards-locked"></p>
+    </section>
+
+    <section id="panel-missed" role="tabpanel" aria-labelledby="tab-missed" hidden>
+      <p class="tip center">Everything you got wrong this game, newest first. Read why, so you get it next time!</p>
+      <div id="missed-list"></div>
+    </section>
+
+    <section id="panel-badges" role="tabpanel" aria-labelledby="tab-badges" hidden>
+      <p class="tip center" id="badge-total"></p>
+      <div class="badge-grid" id="badge-grid"></div>
+    </section>
+
+    <button class="btn btn-primary close-btn" id="study-close">Back to the game</button>
+  </dialog>
+
+  <!-- Shown when you come back to a saved game -->
+  <dialog id="dlg-continue" class="panel" aria-labelledby="continue-title">
+    <div class="intro-emoji">💾</div>
+    <h2 id="continue-title">Welcome back, Defender!</h2>
+    <p id="continue-summary"></p>
+    <p class="tip center">Your game is saved on this computer.</p>
+    <div class="end-buttons">
+      <button class="btn btn-primary" id="btn-continue">▶ Continue</button>
+      <button class="btn" id="btn-fresh">New Game</button>
+    </div>
+  </dialog>
+
+  <!-- Level map (levels.js) -->
+  <dialog id="dlg-levels" class="panel levels-panel" aria-labelledby="levels-title">
+    <div id="levels-map">
+      <h2 id="levels-title">🗺️ Level Map</h2>
+      <p class="tip center" id="levels-best"></p>
+      <p class="levels-key">📍 You are here · ★ Your best stars · 👾 Boss level · 🔒 Needs a clearance test</p>
+      <div class="levels-grid" id="levels-grid"></div>
+      <button class="btn btn-primary close-btn" id="levels-close">Back to the game</button>
+    </div>
+    <div id="levels-confirm" hidden>
+      <div class="intro-emoji" id="confirm-emoji"></div>
+      <h2 id="confirm-title"></h2>
+      <p class="center" id="confirm-text"></p>
+      <div class="end-buttons">
+        <button class="btn btn-primary" id="confirm-go"></button>
+        <button class="btn" id="confirm-back">Back to map</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Security Clearance test to unlock a level (levels.js) -->
+  <dialog id="dlg-skip" class="panel skip-panel" aria-labelledby="sq-target">
+    <div id="sq-play">
+      <div class="sq-top">
+        <p class="sq-target" id="sq-target"></p>
+        <button class="sq-quit" id="sq-quit" aria-label="Quit the test">✕</button>
+      </div>
+      <div class="sq-status">
+        <div>
+          <div class="sq-decrypt" id="sq-decrypt" aria-hidden="true"></div>
+          <p class="sq-count" id="sq-count"></p>
+        </div>
+        <div class="sq-shields-box">
+          <span class="sq-shields" id="sq-shields" aria-label="Firewall shields left"></span>
+          <p class="sq-count">FIREWALL</p>
+        </div>
+      </div>
+      <h2 class="sq-label" id="sq-label"></h2>
+      <div class="sq-body" id="sq-body"></div>
+      <div class="sq-terminal" id="sq-terminal" aria-live="polite" hidden></div>
+      <div class="end-buttons">
+        <button class="btn btn-primary" id="sq-check" disabled>Submit ▶</button>
+      </div>
+      <p class="sq-hint">Keys: A–D to pick, Enter to submit</p>
+    </div>
+    <div id="sq-end" hidden>
+      <div class="intro-emoji" id="sq-end-emoji"></div>
+      <h2 id="sq-end-title"></h2>
+      <p class="center" id="sq-end-text"></p>
+      <div class="end-buttons">
+        <button class="btn btn-primary" id="sq-start">🚀 Start the level</button>
+        <button class="btn btn-primary" id="sq-retry">🔄 Try again</button>
+        <button class="btn" id="sq-back">Back to map</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Win or lose -->
+  <dialog id="dlg-end" class="panel" aria-labelledby="end-title">
+    <div class="intro-emoji" id="end-emoji"></div>
+    <h2 id="end-title"></h2>
+    <p id="end-summary"></p>
+    <p class="end-stats" id="end-stats"></p>
+    <p class="end-badges" id="end-badges" hidden></p>
+    <h3>What you learned</h3>
+    <ul class="lessons" id="end-lessons"></ul>
+    <div class="end-buttons">
+      <button class="btn btn-primary" id="btn-retry" hidden>🔄 Retry level</button>
+      <button class="btn btn-primary" id="btn-again">Play Again</button>
+      <button class="btn" id="btn-end-levels" hidden>🗺️ Level map</button>
+      <button class="btn" id="btn-review">📚 Review what I missed</button>
+      <a class="btn" href="index.html">Main Menu</a>
+    </div>
+  </dialog>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Pops up over everything when you earn a badge -->
+  <div id="badge-pop" class="badge-pop" popover="manual" role="status" aria-live="polite">
+    <span class="badge-pop-emoji" id="badge-pop-emoji"></span>
+    <span>
+      <span class="badge-pop-tag">🏅 Badge unlocked!</span>
+      <strong id="badge-pop-name"></strong>
+      <span class="badge-pop-how" id="badge-pop-how"></span>
+    </span>
+  </div>
+
+  <script src="js/demo-mode.js"></script>
+  <script src="js/icons.js"></script>
+  <script src="js/access.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/avatar.js"></script>
+  <script src="js/threats.js"></script>
+  <script src="js/content.js"></script>
+  <script src="js/sound.js"></script>
+  <script src="js/lessons.js"></script>
+  <script src="js/save.js"></script>
+  <script src="js/td.js"></script>
+  <script src="js/dm.js"></script>
+  <script src="js/password.js"></script>
+  <script src="js/levels.js"></script>
+  <script src="js/briefing.js"></script>
+  <script src="js/upgrade.js"></script>
+  <script src="js/boss.js"></script>
+  <script src="js/rewards.js"></script>
+  <script src="js/study.js"></script>
+  <script src="js/demo.js"></script>
+  <script src="js/howto.js"></script>
+  <script src="js/juice.js"></script>
+  <script src="js/bonus.js"></script>
+  <script src="js/hacked.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

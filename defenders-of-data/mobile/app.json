@@ -1,0 +1,36 @@
+{
+  "expo": {
+    "name": "RED",
+    "slug": "red",
+    "version": "1.0.0",
+    "orientation": "default",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#140306",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#140306"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.jeyzimtech.red"
+    },
+    "android": {
+      "package": "com.jeyzimtech.red",
+      "adaptiveIcon": {
+        "backgroundColor": "#140306",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      }
+    },
+    "web": {
+      "name": "RED",
+      "shortName": "RED",
+      "themeColor": "#140306",
+      "backgroundColor": "#140306",
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": ["./plugins/withWebGame"]
+  }
+}
