@@ -104,7 +104,7 @@ js/content.js         The learning content: quiz, flashcards, DMs, skills, boss 
 js/avatar.js          Your coder: cosmetics, drawing, stars
 js/demo.js            How to Play videos
 js/access.js          Accessibility settings
-js/i18n.js            Language support (English only for now; Spanish text kept in js/lang-es.js)
+js/i18n.js            Language support (English for now; ready for Shona or Ndebele)
 css/                  Styles (style.css is shared)
 fonts/                Bundled fonts, so the game works with no internet
 mobile/               Expo (React Native) app: Android APK and web, both offline
