@@ -1,16 +1,12 @@
-// Languages: English, or Spanish (Español) from the 🌐 button on the title screen. Your choice is saved in this browser,
-// and a link with ?lang=es (or ?lang=en) picks it too.
-// The game is written in English. In Spanish, every word that shows up on screen (page text, pop-ups, button labels,
-// screen reader labels and words drawn on the game canvas) is swapped for its translation from ES_TEXT in lang-es.js.
+// Language support. The game is in English. tr() is the hook a future translation (for example Shona or Ndebele)
+// would plug into: give it an ES_TEXT-style table of English line → translated line and set LANG.
 // - Numbers don't need their own lines: "Wave 3" uses the line for "Wave #".
 // - A line with {} fills in other words: "{} used {}!" matches "Phisher used Bait Link!", translating each part too.
 // - Anything inside translate="no" stays as it is (like fake scam links and save codes).
-// - langMissing() in the browser console lists any line still showing in English.
-// Load this after access.js and lang-es.js, before the game scripts.
+// Load this after access.js, before the game scripts.
 
 const LANG_KEY = 'defenders-of-data-lang';
-// The language button was removed, so the game is English only. A saved Spanish choice from before is cleared.
-// To bring Spanish back: restore the 🌐 button (index.html, menu.js), load lang-es.js again, and read LANG_KEY here.
+// The game is English only. A saved language choice from an older version is cleared.
 var LANG = 'en';
 try { localStorage.removeItem(LANG_KEY); } catch { /* storage blocked */ }
 
