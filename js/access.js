@@ -3,7 +3,7 @@
 // - Extra time: every countdown (hacker attacks, quarantines, DMs, scam pop-ups, bonus bubbles) lasts twice as long
 // - Bigger text: everything is drawn a bit larger
 // - Calm mode: no flashing, shaking or bouncing animations
-// - Read aloud: questions, messages and explanations are read out loud (in Spanish too), and so is
+// - Read aloud: questions, messages and explanations are read out loud, and so is
 //   each button you move to with the keyboard
 // - Easy-read font: the blocky pixel font becomes a plain, wide font that's easier to read (helps with dyslexia)
 // - High contrast: solid dark backgrounds, bright text and thick focus outlines
