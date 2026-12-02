@@ -394,8 +394,8 @@ const DMS = [
     ],
   },
   {
-    from: '+1 (702) 555-0117', meta: 'Text message',
-    text: 'hey it\'s your cousin Dev! lost my phone 😭 can u buy a $50 gift card and text me the code? pay u back',
+    from: '+263 71 555 0117', meta: 'WhatsApp message',
+    text: 'hey it\'s your cousin Tafadzwa! lost my phone 😭 can u send me US$50 on EcoCash? pay u back',
     punish: 'phisher',
     replies: [
       { text: 'Call Dev or a parent on a number you already know', safe: true, why: 'Always verify with a number you already have. Gift card requests are almost always scams.' },
