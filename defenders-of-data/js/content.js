@@ -156,9 +156,9 @@ const QUIZ = [
   { level: 2, from: 'Discord', meta: 'Text message', note: 'You just tried to log in to Discord on a new computer.', text: 'Your Discord security code is 551234. If you didn\'t request this, ignore this message.', answer: 'real', why: 'You asked for this code, so it\'s expected. Use it, but never share it with anyone.' },
   { level: 1, from: 'Apple Support', meta: 'Text message', text: 'Your Apple ID has been locked for security reasons. Unlock now:', link: 'apple-id-verify.help', answer: 'scam', why: 'Apple doesn\'t text links like this. Check your account in your phone\'s Settings app instead.' },
   { level: 1, from: 'Mr. Rivera', meta: 'Google Classroom post', text: 'Reminder: lab reports are due Friday. The rubric is attached in this assignment.', answer: 'real', why: 'It\'s inside your school\'s Classroom, from your teacher, about real class work, and doesn\'t ask for passwords.' },
-  { level: 1, from: 'Prize Center', meta: 'Website banner', text: '🎉 You are the 1,000,000th visitor! You won a FREE iPhone 16. Just pay $2.99 shipping.', answer: 'scam', why: 'You can\'t win something you didn\'t enter. The "shipping fee" is how they steal your card info.' },
+  { level: 1, from: 'Prize Center', meta: 'Website banner', text: '🎉 You are the 1,000,000th visitor! You won a FREE iPhone 16. Just pay US$2.99 shipping.', answer: 'scam', why: 'You can\'t win something you didn\'t enter. The "shipping fee" is how they steal your card info.' },
   { level: 1, from: 'Settings', meta: 'Your phone', text: 'Software Update: iOS 26.1 is available. This update includes important security fixes.', answer: 'real', why: 'Updates in your phone\'s own Settings app are real and important. They fix holes hackers use.' },
-  { level: 2, from: 'Easy Money Jobs', meta: 'Instagram ad', text: 'Teens! Earn $500/week as a "payment helper". Just receive money in your account and send it on.', answer: 'scam', why: 'This is called being a "money mule". It\'s used to move stolen money, and it\'s illegal even if you didn\'t know.' },
+  { level: 2, from: 'Easy Money Jobs', meta: 'Instagram ad', text: 'Teens! Earn US$500/week as a "payment helper". Just receive money in your account and send it on.', answer: 'scam', why: 'This is called being a "money mule". It\'s used to move stolen money, and it\'s illegal even if you didn\'t know.' },
   { level: 2, from: 'Google', meta: 'no-reply@accounts.google.com', note: 'You just signed in on your new laptop.', text: 'New sign-in on Windows. If this was you, you don\'t need to do anything.', answer: 'real', why: 'This matches something you just did, and it doesn\'t ask you to click or log in. It\'s a real security alert.' },
   { level: 2, from: 'Steam Support', meta: 'Steam chat', text: 'A friend reported your account by accident. Message this admin on Discord within 1 hour or you\'ll be banned.', answer: 'scam', why: 'Support teams don\'t contact you through chat or Discord. The rush and threat are big red flags.' },
   { level: 2, from: 'Café flyer', meta: 'QR code', text: 'Scan for FREE Wi-Fi! Then sign in with your Google email and password to connect.', answer: 'scam', why: 'Wi-Fi never needs your Google password. Fake QR codes can lead to phishing pages.' },
@@ -189,7 +189,7 @@ const QUIZ = [
   { level: 3, from: '"Grandma"', meta: 'Phone call, sounds exactly like her', text: '"Sweetie, I\'m in trouble and I need you to send money with an app right now. Don\'t tell your parents."', answer: 'scam', why: 'AI can copy voices from short clips online. The secrecy and money request are the giveaway. Hang up and call her real number.' },
   { level: 3, from: 'QuizMaster App', meta: 'Sign in with Google pop-up', text: 'QuizMaster wants to: Read, send and delete your emails. See your contacts. Manage your Google Drive files.', answer: 'scam', why: 'A quiz app has no reason to read your email or manage your files. Check what an app asks for before you click Allow.' },
   { level: 3, from: 'Have I Been Pwned', meta: 'Email you signed up for at haveibeenpwned.com', text: 'You\'ve been found in a data breach of GameForum. Change your password there and anywhere you reused it.', answer: 'real', why: 'You signed up for these alerts, and it tells you to change your password yourself instead of clicking a login link. That\'s good advice.' },
-  { level: 3, from: 'Unknown', meta: 'Email', text: 'I hacked your camera and have videos of you. Pay $300 in Bitcoin in 24 hours or I send them to all your contacts.', answer: 'scam', why: 'This is a bluff called sextortion. They send it to millions of people. Don\'t pay or reply, and tell a trusted adult. It\'s not your fault.' },
+  { level: 3, from: 'Unknown', meta: 'Email', text: 'I hacked your camera and have videos of you. Pay US$300 in Bitcoin in 24 hours or I send them to all your contacts.', answer: 'scam', why: 'This is a bluff called sextortion. They send it to millions of people. Don\'t pay or reply, and tell a trusted adult. It\'s not your fault.' },
   { level: 3, from: 'Recruiter: Online Jobs ZW', meta: 'WhatsApp message', text: 'Hi! Work from home, US$40/hour, no experience needed. Just pay a US$10 registration fee on EcoCash to start.', answer: 'scam', why: 'Real jobs never make you pay to get hired. Fake job offers are one of the most common scams in Zimbabwe.' },
   { level: 3, from: 'Discord', meta: 'Popup when you join a new server', text: 'Verify you\'re human: open the Run box on your computer and paste this command.', answer: 'scam', why: 'Real "are you human" checks never ask you to paste commands. That command installs malware.' },
   { level: 3, from: 'Your phone', meta: 'Settings app', text: 'Your Apple ID was used to sign in on a new iPad near Chicago. Was this you?', note: 'You don\'t own an iPad and have never been to Chicago.', answer: 'real', why: 'The alert is real, and it\'s warning you that someone else has your password! Tap "No", change your password and turn on 2FA.' },
@@ -307,7 +307,7 @@ const FLASHCARDS = [
     level: 40,
     short: 'Moving money for strangers',
     def: 'Someone who moves money for strangers, which is usually stolen money. It\'s illegal, even if you didn\'t know.',
-    example: '"Earn $500/week! Just receive money and send it on."',
+    example: '"Earn US$500/week! Just receive money and send it on."',
   },
   {
     emoji: '👾',
@@ -315,7 +315,7 @@ const FLASHCARDS = [
     level: 10,
     short: 'Locks your files for money',
     def: 'Malware that locks (encrypts) your files and demands money to unlock them. Paying doesn\'t guarantee you get anything back.',
-    example: '"Your files are locked. Pay $500 in Bitcoin within 48 hours."',
+    example: '"Your files are locked. Pay US$500 in Bitcoin within 48 hours."',
   },
   {
     emoji: '💽',
@@ -470,7 +470,7 @@ const DMS = [
   },
   {
     level: 3, from: 'Valorant Tournaments', meta: 'Discord DM',
-    text: 'Our team needs a 5th player for a $500 tournament! Download our anti-cheat to join the scrim: ValoGuard.exe',
+    text: 'Our team needs a 5th player for a US$500 tournament! Download our anti-cheat to join the scrim: ValoGuard.exe',
     punish: 'worm',
     replies: [
       { text: 'Download the anti-cheat to join', safe: false, why: 'Fake "anti-cheat" and "game testing" downloads are a huge malware trick aimed at gamers.' },
@@ -642,7 +642,7 @@ const UPGRADES = {
     },
     {
       level: 2,
-      prompt: 'A video shows a famous YouTuber saying "Send me $50 in crypto and I\'ll send back $500!" What is it most likely?',
+      prompt: 'A video shows a famous YouTuber saying "Send me US$50 in crypto and I\'ll send back US$500!" What is it most likely?',
       options: [
         { text: 'A real giveaway', correct: false, why: 'No real creator asks you to send money first to get more back.' },
         { text: 'A deepfake: AI-made video of someone saying things they never said', correct: true, why: 'Right! AI can fake faces and voices. "Send money to get more back" is always a scam.' },
@@ -665,7 +665,7 @@ const UPGRADES = {
 // The boss encrypts your towers. Answer one of these to restore a tower from backup.
 const BOSS_QUESTIONS = [
   {
-    prompt: 'Ransomware locked your files and wants $500 in Bitcoin. What should you do?',
+    prompt: 'Ransomware locked your files and wants US$500 in Bitcoin. What should you do?',
     options: [
       { text: 'Pay right away to get the files back', correct: false, why: 'Paying funds criminals, and many people who pay never get their files back.' },
       { text: 'Don\'t pay. Tell an adult or IT, and restore from a backup', correct: true, why: 'Right! Backups mean you don\'t need the hacker at all.' },
@@ -1125,9 +1125,9 @@ const SKILLS = [
     level: 40, emoji: '🛒', name: 'Shopping Scams',
     lesson: 'Fake online stores copy real brands and sell things that never arrive. Deals that are way too good are usually fake.',
     tips: ['Check reviews on other sites, not just the store\'s own page', 'Be suspicious of huge discounts and countdown timers', 'Pay with methods that have buyer protection, never gift cards'],
-    vocab: { emoji: '🛒', term: 'Too-good-to-be-true deal', short: 'A fake bargain used as bait', def: 'A deal so cheap it can\'t be real, like brand-new sneakers for $15. It\'s used to steal your money or card info.', example: '"AirPods Pro 90% OFF, only 2 left!"' },
+    vocab: { emoji: '🛒', term: 'Too-good-to-be-true deal', short: 'A fake bargain used as bait', def: 'A deal so cheap it can\'t be real, like brand-new sneakers for US$15. It\'s used to steal your money or card info.', example: '"AirPods Pro 90% OFF, only 2 left!"' },
     questions: [
-      { prompt: 'A site sells a $250 game console for $40 and only accepts gift cards. What is it?', options: [
+      { prompt: 'A site sells a US$250 game console for US$40 and only accepts gift cards. What is it?', options: [
         { text: 'A scam', correct: true, why: 'Right! Huge discount + gift-card-only payment = classic scam.' },
         { text: 'A great deal', correct: false, why: 'Real stores don\'t sell at 85% off or demand gift cards.' },
         { text: 'A clearance sale', correct: false, why: 'Clearance doesn\'t mean gift-card-only. It\'s a scam.' } ] },
@@ -1237,7 +1237,7 @@ const SKILLS = [
     level: 75, emoji: '🆘', name: 'Sextortion: Know What to Do',
     lesson: 'Sextortion is when someone threatens to share private images unless you pay or send more. It\'s a crime, it\'s never your fault, and help is available.',
     tips: ['Don\'t pay and don\'t send anything else. Stop replying', 'Screenshot, block, report, and tell a trusted adult right away', 'In Zimbabwe, call Childline on 116 (free, 24 hours) or report it to the police'],
-    vocab: { emoji: '🆘', term: 'Sextortion', short: 'Threats to share private images for money', def: 'A crime where someone threatens to share private images of a person unless they pay or send more. Victims are never at fault, and trusted adults can help.', example: '"Pay $200 or I send this to all your followers."' },
+    vocab: { emoji: '🆘', term: 'Sextortion', short: 'Threats to share private images for money', def: 'A crime where someone threatens to share private images of a person unless they pay or send more. Victims are never at fault, and trusted adults can help.', example: '"Pay US$200 or I send this to all your followers."' },
     questions: [
       { prompt: 'Someone threatens to share a private photo unless you pay. What should you do?', options: [
         { text: 'Stop replying, don\'t pay, save evidence, report, and tell a trusted adult', correct: true, why: 'Right! Paying usually leads to more demands. You are not in trouble for getting help.' },
@@ -1271,10 +1271,10 @@ const SKILLS = [
     tips: ['"Guaranteed" profits are a lie', 'Nobody legit asks you to send money first to receive more', 'Talk to a trusted adult before sending money to anyone online'],
     vocab: { emoji: '🪙', term: 'Investment scam', short: 'A fake promise to grow your money', def: 'A scam that promises big, quick, guaranteed returns, often in crypto, then disappears with the money people send.', example: '"Send 0.1 BTC and get 0.2 back in an hour!"' },
     questions: [
-      { prompt: '"Send $50 in crypto and get $500 back in 24 hours, guaranteed!" What is it?', options: [
+      { prompt: '"Send US$50 in crypto and get US$500 back in 24 hours, guaranteed!" What is it?', options: [
         { text: 'A scam', correct: true, why: 'Right! Send-to-receive offers are always scams.' },
         { text: 'A smart investment', correct: false, why: 'No real investment guarantees 10x in a day.' },
-        { text: 'A contest prize', correct: false, why: 'You\'d never get the $500. It\'s a scam.' } ] },
+        { text: 'A contest prize', correct: false, why: 'You\'d never get the US$500. It\'s a scam.' } ] },
       { prompt: 'Which word is a big red flag in a money offer?', options: [
         { text: '"Guaranteed"', correct: true, why: 'Right! Real investments always carry risk.' },
         { text: '"Savings account"', correct: false, why: 'That\'s normal banking.' },
