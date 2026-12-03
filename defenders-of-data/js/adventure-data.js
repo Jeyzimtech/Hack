@@ -92,7 +92,7 @@ const CREATURES = [
   t('impersonator', '🪞', 'Impersonator', 'verify', 2, 'uncommon',
     'Copies a friend\'s or a celebrity\'s profile, then asks for money, codes or favors.',
     'If a "friend" asks for money or codes, call or ask them in person first.',
-    ['messages from your "best friend\'s" new account: "Lost my phone, can you send me a US$50 gift card?"', 'pretends to be a famous streamer: "Send me your login and I\'ll gift you a sub!"']),
+    ['messages from your "best friend\'s" new account: "Lost my phone, can you send me US$50 airtime?"', 'pretends to be a famous streamer: "Send me your login and I\'ll gift you a sub!"']),
   t('techsupport', '🎧', 'Fake Tech Support', 'verify', 2, 'rare',
     'Pretends to be from Microsoft, Apple or your school\'s IT team so you\'ll give them control of your device.',
     'Real tech companies don\'t call or pop up out of nowhere. Hang up and contact them through their official site.',
