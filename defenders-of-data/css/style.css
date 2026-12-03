@@ -1281,6 +1281,8 @@ html.calm *, html.calm *::before, html.calm *::after {
 #cert-print:disabled { opacity: 0.6; cursor: not-allowed; transform: none; box-shadow: none; }
 @media (max-width: 700px) {
   .cert-goals { grid-template-columns: 1fr; }
+  /* Small phones: let the body text use more width so it stays readable */
+  .cert-body { max-width: 62cqw; font-size: 1.5cqw; }
   .cert-name-label { flex-direction: column; gap: 0.3rem; }
 }
 
