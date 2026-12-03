@@ -1270,10 +1270,10 @@ html.calm *, html.calm *::before, html.calm *::after {
   font-weight: 800;
   font-size: 5cqw;
   letter-spacing: 0.1em;
-  color: #c0392b;
-  border: 0.6cqw solid #c0392b;
+  color: #ff4d5e;
+  border: 0.6cqw solid #ff4d5e;
   border-radius: 1cqw;
-  background: rgba(255, 250, 240, 0.75);
+  background: rgba(18, 18, 21, 0.8);
   transform: translate(-50%, -50%) rotate(-12deg);
 }
 .cert-panel .end-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.8rem; margin-top: 1rem; }
