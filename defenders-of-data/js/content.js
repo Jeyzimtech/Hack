@@ -137,7 +137,7 @@ const MESSAGES = {
       flags: 'Someone asking you to keep secrets from trusted adults is one of the biggest warning signs. Tell an adult you trust.',
     },
     {
-      from: 'xoxo_brooke',
+      from: 'xoxo_rudo',
       meta: 'Direct message',
       text: 'i can get u US$50 free data bundles! i just need ur full name, school and birthday for the form',
       flags: 'Your school and birthday help strangers find you or steal your identity. Real friends don\'t need a form.',
