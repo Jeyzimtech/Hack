@@ -54,7 +54,7 @@ const CREATURES = [
   t('spear', '🎯', 'Spear Phisher', 'linkcheck', 1, 'rare',
     'A phisher that studies you first, then uses your name, school or team to make the trap believable.',
     'Even if a message knows your name and school, check the link and the sender before trusting it.',
-    ['emails: "Hi Jordan! Coach Kim here. Here\'s the new team schedule:" The link goes to team-docs.co.', 'messages: "Your Lincoln Middle School account expires today. Sign in here."']),
+    ['emails: "Hi Tinashe! Coach Ncube here. Here\'s the new team schedule:" The link goes to team-docs.co.', 'messages: "Your Harare High School account expires today. Sign in here."']),
   t('routerraider', '📶', 'Router Raider', 'twofa', 1, 'rare',
     'Breaks into home Wi-Fi routers that still use the password printed on the box, like "admin".',
     'Ask an adult to change the router\'s admin password from the default and keep its software updated.',
