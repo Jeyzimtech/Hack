@@ -169,7 +169,7 @@ const QUIZ = [
 
   // Level 1: easy
   { level: 1, from: 'Fortnite', meta: 'YouTube comment', text: 'FREE V-BUCKS GENERATOR 2026!!! no human verification, works 100%', link: 'vbucks-gen.xyz', answer: 'scam', why: '"Generators" for free game money don\'t exist. They steal your login or install malware.' },
-  { level: 1, from: 'Ms. Patel', meta: 'Class group chat (in person she said she\'d post it)', text: 'Here are the pages to read for Monday: 45 to 60 in the textbook.', answer: 'real', why: 'Your teacher said she\'d post it, it\'s in the class chat, and it doesn\'t ask for anything.' },
+  { level: 1, from: 'Mrs. Moyo', meta: 'Class group chat (in person she said she\'d post it)', text: 'Here are the pages to read for Monday: 45 to 60 in the textbook.', answer: 'real', why: 'Your teacher said she\'d post it, it\'s in the class chat, and it doesn\'t ask for anything.' },
   { level: 1, from: 'Unknown', meta: 'Instagram DM', text: 'You won our giveaway!!! 🎉 DM us your home address and phone number to get your prize.', answer: 'scam', why: 'You didn\'t enter a giveaway. Real giveaways don\'t ask winners for their address in DMs from random accounts.' },
   { level: 1, from: 'Spotify', meta: 'Inside the Spotify app', text: 'Your Wrapped is here! See your top songs of the year.', answer: 'real', why: 'It\'s inside the real app and doesn\'t ask for a password or payment.' },
 
