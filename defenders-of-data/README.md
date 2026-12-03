@@ -14,6 +14,8 @@ RED (formerly Defenders of the Data) is a set of three browser games, plus a qui
 
 Scammers target teens where they spend their time: DMs, games, social media and email. In Zimbabwe, police arrested **over 1,000 suspected cybercriminals** in a 2024 operation linked to Interpol ([source](https://allafrica.com/stories/202411210662.html)), and **mobile money fraud, card cloning and identity theft** are the cybercrimes most often reported to the ZRP ([source](https://mbaretimes.com/2025/09/alarm-over-increasing-cybercrime/)). Most of it can be stopped with a few simple habits, like **2-step verification**, which blocks most automated attacks on your accounts ([source](https://security.googleblog.com/2019/05/new-research-how-effective-is-basic.html)).
 
+The scam messages in the game are the ones Zimbabwean teens really see: fake EcoCash requests, "new number" WhatsApp messages asking for airtime, and fake job offers that charge a registration fee. Prices are shown in US$.
+
 **In this game, every tower, defender and guardian is a real safety habit.** You win by choosing the right habit for the right threat, the same choice you make when a sketchy link shows up in your DMs.
 
 ## The three games
