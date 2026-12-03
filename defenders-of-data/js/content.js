@@ -403,7 +403,7 @@ const DMS = [
     ],
   },
   {
-    from: 'Coach Rivera', meta: 'Team app',
+    from: 'Coach Ncube', meta: 'Team app',
     text: 'Practice moved to 4pm today because of the field trip. See you there!',
     punish: 'phisher',
     replies: [
