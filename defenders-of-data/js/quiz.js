@@ -439,7 +439,7 @@ function showResults() {
   $('print-head').after(head);
 
   // For printing: who, what and when
-  const date = new Date().toLocaleDateString(LANG === 'es' ? 'es' : 'en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+  const date = new Date().toLocaleDateString('en-GB', { year: 'numeric', month: 'long', day: 'numeric' });
   $('print-head').innerHTML = '<strong translate="no"></strong> · <span></span> · <span></span> · <span translate="no"></span>';
   const [nameEl, topicEl, levelEl, dateEl] = $('print-head').children;
   nameEl.textContent = coder.name;
