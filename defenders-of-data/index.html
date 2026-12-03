@@ -120,41 +120,35 @@
     </label>
 
     <div class="cert-paper" id="cert-paper">
+      <div class="cert-slash" aria-hidden="true"></div>
       <div class="cert-inner">
-        <svg class="cert-watermark" viewBox="0 0 100 116" aria-hidden="true"><path d="M50 4 L94 20 V56 C94 84 74 104 50 112 C26 104 6 84 6 56 V20 Z"/></svg>
-        <div class="cert-coder" id="cert-coder" aria-hidden="true"></div>
-        <svg class="cert-shield" viewBox="0 0 100 116" aria-hidden="true">
-          <path d="M50 4 L94 20 V56 C94 84 74 104 50 112 C26 104 6 84 6 56 V20 Z" fill="#0d0d12" stroke="#d01c2e" stroke-width="5"/>
-          <rect x="33" y="52" width="34" height="28" rx="4" fill="#1f4fd1"/>
-          <path d="M39 52 V42 C39 34 61 34 61 42 V52" fill="none" stroke="#1f4fd1" stroke-width="6" stroke-linecap="round"/>
-          <circle cx="50" cy="64" r="4" fill="#0d0d12"/><rect x="48" y="64" width="4" height="9" fill="#0d0d12"/>
-        </svg>
-        <p class="cert-brand">RED</p>
-        <h3 class="cert-heading">Certificate of Achievement</h3>
-        <p class="cert-line">This certifies that</p>
+        <h3 class="cert-heading"><span class="cert-heading-red">Certified Data</span><span class="cert-heading-white">Defender</span></h3>
+        <span class="cert-rule" aria-hidden="true"></span>
+        <p class="cert-line">This certificate acknowledges that</p>
         <p class="cert-name" id="cert-name"></p>
-        <p class="cert-line">is officially a</p>
-        <p class="cert-rank">Certified Data Defender</p>
-        <p class="cert-body">for mastering online safety in all three missions: clearing all 100 levels of Tower Defense, earning 500K bytes in Data Clicker, and quarantining every threat on the internet in Adventure.</p>
+        <p class="cert-body">has successfully fulfilled all requirements of the RED online safety training: all 100 levels of Tower Defense, 500K bytes in Data Clicker, and every threat quarantined in Adventure.</p>
+        <p class="cert-date">Awarded <span id="cert-date"></span></p>
         <div class="cert-footer">
           <div class="cert-sign">
-            <span class="cert-sign-value" id="cert-date"></span>
-            <span class="cert-sign-label">Date</span>
-          </div>
-          <svg class="cert-seal" viewBox="0 0 120 120" aria-hidden="true">
-            <polygon fill="#d01c2e" points="60,2 69,16 85,8 88,25 105,24 100,41 116,48 104,60 116,72 100,79 105,96 88,95 85,112 69,104 60,118 51,104 35,112 32,95 15,96 20,79 4,72 16,60 4,48 20,41 15,24 32,25 35,8 51,16"/>
-            <circle cx="60" cy="60" r="40" fill="#1f4fd1" stroke="#ffffff" stroke-width="2"/>
-            <circle cx="60" cy="60" r="33" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="3 2"/>
-            <path d="M60 36 L79 43 V58 C79 70 71 79 60 83 C49 79 41 70 41 58 V43 Z" fill="#0d0d12"/>
-            <path d="M60 46 L63 54 L71.5 54.3 L64.8 59.5 L67.2 67.7 L60 63 L52.8 67.7 L55.2 59.5 L48.5 54.3 L57 54 Z" fill="#ffffff"/>
-            <text x="60" y="97" text-anchor="middle" font-family="Cinzel, serif" font-weight="800" font-size="8.5" fill="#ffffff" letter-spacing="1">CERTIFIED</text>
-          </svg>
-          <div class="cert-sign">
             <span class="cert-signature">Jefter Tokomere</span>
-            <span class="cert-sign-label">Jefter Tokomere · Creator &amp; Developer</span>
+            <span class="cert-sign-name">Jefter Tokomere</span>
+            <span class="cert-sign-label">Creator &amp; Developer</span>
+          </div>
+          <div class="cert-badge" aria-hidden="true">
+            <svg class="cert-badge-icon" viewBox="0 0 100 100">
+              <circle cx="50" cy="50" r="48" fill="#d01c2e"/>
+              <path d="M50 18 L74 27 V47 C74 63 64 75 50 80 C36 75 26 63 26 47 V27 Z" fill="#141418"/>
+              <rect x="40" y="46" width="20" height="17" rx="3" fill="#d01c2e"/>
+              <path d="M43.5 46 V40 C43.5 33 56.5 33 56.5 40 V46" fill="none" stroke="#d01c2e" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="50" cy="53" r="2.4" fill="#141418"/><rect x="48.8" y="53" width="2.4" height="5.5" fill="#141418"/>
+            </svg>
+            <span class="cert-badge-text">RED<br>DATA<br>DEFENDERS</span>
+          </div>
+          <div class="cert-sign">
+            <span class="cert-id" id="cert-number"></span>
+            <span class="cert-sign-label">Certificate No.</span>
           </div>
         </div>
-        <p class="cert-number" id="cert-number"></p>
       </div>
       <div class="cert-lock" aria-hidden="true"><svg class="icon"><use href="#i-lock"/></svg> PREVIEW</div>
     </div>

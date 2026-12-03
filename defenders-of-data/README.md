@@ -79,7 +79,7 @@ The **Accessibility** settings (extra time, bigger text, calm mode, read aloud, 
 
 Earn ★ stars in all three games (and by passing quizzes) and spend them in the **Coder Locker** on 107 cosmetics for your coder: outfits (the legendary Hacker hoodie is the rarest), hair, glasses, laptops, backgrounds and sidekicks, plus the Dream Shop.
 
-**🏆 Certified Data Defender:** master all three games (clear all 100 Tower Defense levels, earn 500K bytes in Data Clicker, and quarantine all 60 threats and unlock all 4 guardians in Adventure) to earn a printable certificate with your name and coder on it. A tracker on the title screen shows how close you are.
+**🏆 Certified Data Defender:** master all three games (clear all 100 Tower Defense levels, earn 500K bytes in Data Clicker, and quarantine all 60 threats and unlock all 4 guardians in Adventure) to earn a printable dark-and-red certificate with your name and a certificate number on it. A tracker on the title screen shows how close you are.
 
 ## How it's built
 
