@@ -398,8 +398,8 @@ const DMS = [
     text: 'hey it\'s your cousin Tafadzwa! lost my phone 😭 can u send me US$50 on EcoCash? pay u back',
     punish: 'phisher',
     replies: [
-      { text: 'Call Dev or a parent on a number you already know', safe: true, why: 'Always verify with a number you already have. Gift card requests are almost always scams.' },
-      { text: 'Buy the gift card and send the code', safe: false, why: 'Gift card codes are like cash, and they can\'t be traced or refunded. That\'s why scammers ask for them.' },
+      { text: 'Call Tafadzwa or a parent on a number you already know', safe: true, why: 'Always verify with a number you already have. A "new number" asking for money is almost always a scam.' },
+      { text: 'Send the money on EcoCash', safe: false, why: 'Once mobile money is sent it is very hard to get back. That\'s why scammers ask for it.' },
     ],
   },
   {
